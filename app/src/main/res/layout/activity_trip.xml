@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="TRIP"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:paddingBottom="8dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingBottom="8dp">
+
+        <Button
+            android:id="@+id/btnStartTrip"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Start Trip" />
+
+        <Button
+            android:id="@+id/btnStopTrip"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Stop Trip"
+            android:enabled="false" />
+
+        <Button
+            android:id="@+id/btnResetTrip"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Reset" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/txtStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Status:\nStopped"
+                android:textSize="16sp"
+                android:textColor="#CC0000"
+                android:paddingBottom="16dp"/>
+
+            <TextView
+                android:id="@+id/txtDistance"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Distance:\n0.00 km"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:paddingBottom="8dp"/>
+
+            <TextView
+                android:id="@+id/txtCurrentSpeed"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Current Speed:\n0.0 km/h"
+                android:textSize="16sp"
+                android:paddingBottom="8dp"/>
+
+            <TextView
+                android:id="@+id/txtMaxSpeed"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Maximum Speed:\n0.0 km/h"
+                android:textSize="16sp"
+                android:paddingBottom="8dp"/>
+
+            <TextView
+                android:id="@+id/txtAvgSpeed"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Average Speed:\n0.0 km/h"
+                android:textSize="16sp"
+                android:paddingBottom="8dp"/>
+
+            <TextView
+                android:id="@+id/txtDuration"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Duration:\n00:00:00"
+                android:textSize="16sp"
+                android:paddingBottom="16dp"/>
+
+            <TextView
+                android:id="@+id/txtAccuracy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="GPS Accuracy:\n-- m"
+                android:textSize="14sp"
+                android:paddingBottom="4dp"/>
+
+            <TextView
+                android:id="@+id/txtProvider"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Provider:\n--"
+                android:textSize="14sp"
+                android:paddingBottom="4dp"/>
+
+            <TextView
+                android:id="@+id/txtHeading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Heading:\n--°"
+                android:textSize="14sp"
+                android:paddingBottom="16dp"/>
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

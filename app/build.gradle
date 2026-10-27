@@ -1,0 +1,31 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'com.chida.benchmate'
+    compileSdkVersion 33
+
+    defaultConfig {
+        applicationId "com.chida.benchmate"
+        minSdkVersion 16
+        targetSdkVersion 33
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+}
+
+dependencies {
+    // NO appcompat
+    // NO material
+    implementation 'com.google.zxing:core:3.3.0'
+    testImplementation 'junit:junit:4.13.2'
+}

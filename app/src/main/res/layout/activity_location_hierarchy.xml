@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/textBreadcrumbs"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Root"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:paddingBottom="8dp" />
+        
+    <Button
+        android:id="@+id/btnSelectCurrent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Select Current Location"
+        android:layout_marginBottom="16dp" />
+
+    <Button
+        android:id="@+id/btnAddChildLocation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="+ Add Child Location"
+        android:layout_marginBottom="8dp" />
+
+    <ListView
+        android:id="@+id/listChildren"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+</LinearLayout>

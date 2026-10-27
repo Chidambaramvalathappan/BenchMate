@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="12dp"
+    android:layout_marginBottom="8dp"
+    android:background="#F5F5F5"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?android:attr/selectableItemBackground">
+
+    <TextView
+        android:id="@+id/txtPartName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Inventory Name"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="#333333"
+        android:layout_marginBottom="4dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="4dp">
+
+        <TextView
+            android:id="@+id/txtUsageDetails"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Required / Used / Remaining / Stock" />
+
+    </LinearLayout>
+    
+    <TextView
+        android:id="@+id/txtPartStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Status"
+        android:textStyle="bold"
+        android:layout_marginBottom="4dp" />
+
+    <TextView
+        android:id="@+id/txtPartNote"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Note..."
+        android:textSize="12sp"
+        android:textColor="#666666"
+        android:layout_marginBottom="8dp" />
+        
+    <LinearLayout
+        android:id="@+id/containerUseActions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        android:layout_marginTop="4dp">
+        
+        <Button
+            android:id="@+id/btnUse1"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="USE 1"
+            android:textSize="12sp" />
+            
+        <Button
+            android:id="@+id/btnUse5"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="USE 5"
+            android:textSize="12sp" />
+            
+        <Button
+            android:id="@+id/btnUseAll"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="USE ALL"
+            android:textSize="12sp" />
+            
+        <Button
+            android:id="@+id/btnUseCustom"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="CUSTOM"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+</LinearLayout>

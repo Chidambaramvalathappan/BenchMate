@@ -1,0 +1,82 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.chida.benchmate">
+
+    <uses-sdk
+        android:minSdkVersion="16"
+        android:targetSdkVersion="19" />
+
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- Legacy Bluetooth permissions for API <= 30 -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <!-- Android 12+ (API 31+) Bluetooth permissions -->
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.TRANSMIT_IR" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <application
+        android:label="BenchMate"
+        android:icon="@drawable/ic_launcher"
+        android:theme="@android:style/Theme.Light"
+        android:allowBackup="true">
+
+        <activity
+            android:name=".activity.MainActivity"
+            android:label="BenchMate"
+            android:exported="true"
+            android:screenOrientation="portrait">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+
+        </activity>
+
+        <activity
+            android:name=".activity.OperationsDashboardActivity"
+            android:label="Operations Dashboard" />
+            
+        <activity
+            android:name=".activity.QuickStockActivity"
+            android:label="Quick Stock"
+            android:windowSoftInputMode="stateHidden" />
+        <activity android:name=".activity.InventoryActivity" android:label="Inventory" android:screenOrientation="portrait"/>
+        <activity android:name=".activity.InventoryEditActivity" android:label="Edit Item" android:screenOrientation="portrait"/>
+        <activity android:name=".activity.ReorderActivity" android:label="Reorder Plan" android:screenOrientation="portrait"/>
+        <activity android:name=".activity.PurchaseOrdersActivity" android:label="Purchase Orders" android:screenOrientation="portrait"/>
+        <activity android:name=".activity.PurchaseDetailActivity" android:label="Purchase Detail" android:screenOrientation="portrait"/>
+        <activity android:name=".activity.SettingsActivity" android:label="Settings" android:screenOrientation="portrait"/>
+        <activity android:name=".activity.DiagnosticsActivity"></activity>
+        <activity android:name=".activity.IrTestActivity"></activity>
+        <activity android:name=".activity.MotionLevelActivity"></activity>
+        <activity android:name=".activity.LocationActivity"></activity>
+        <activity android:name=".activity.TripActivity"></activity>
+        <activity android:name=".activity.CompassActivity" />
+        <activity android:name=".activity.SpiritLevelActivity" />
+        <activity android:name=".activity.MotionIndicatorActivity" />
+        <activity android:name=".activity.OutdoorNotesActivity" />
+        <activity android:name=".activity.OutdoorNoteEditActivity" />
+        <activity android:name=".activity.WaypointsActivity"></activity>
+        <activity android:name=".activity.ProjectsActivity" />
+        <activity android:name=".activity.ProjectEditActivity" />
+        <activity android:name=".activity.CircuitNotesActivity" />
+        <activity android:name=".activity.CircuitNoteEditActivity" />
+        <activity android:name=".activity.LabCalculatorsActivity" />
+        <activity android:name=".activity.ProjectPartEditActivity" />
+        <activity android:name=".activity.ResistorCalculatorActivity" />
+        <activity android:name=".activity.MasterDataActivity" android:label="Master Data" android:screenOrientation="portrait"/>
+        <activity android:name=".activity.PurchaseSourceListActivity" android:label="Purchase Sources"/>
+        <activity android:name=".activity.PurchaseSourceEditActivity" android:label="Edit Purchase Source"/>
+        <activity android:name=".activity.UnitListActivity" android:label="Units"/>
+        <activity android:name=".activity.UnitEditActivity" android:label="Edit Unit"/>
+        <activity android:name=".activity.LocationHierarchyActivity" android:label="Location Hierarchy"/>
+            <activity android:name=".activity.LabelPrintActivity" android:label="Print Label" android:screenOrientation="portrait"/>
+    </application>
+</manifest>

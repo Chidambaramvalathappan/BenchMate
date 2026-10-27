@@ -1,0 +1,143 @@
+# BenchMate
+
+BenchMate is an offline-first Android workshop, inventory, sensors, laboratory tools, and diagnostics assistant designed for embedded electronics enthusiasts, makers, and lab technicians.
+
+Built in native Java (Java 7 language level) with standard Android XML layouts, BenchMate operates seamlessly across both legacy low-DPI hardware (**Samsung Galaxy S4 Mini** running Android 4.4.2 / API 19) and modern high-DPI flagships (**Samsung Galaxy S23** running Android 16 / API 36 / One UI 8.5) without relying on heavy external UI frameworks like AppCompat or Material Components.
+
+---
+
+## 🌟 Modules & Features
+
+### 1. Inventory & Storage Management
+- **Stock Tracking:** Real-time stock levels, fractional/decimal quantity support (`DOUBLE`), Minimum Stock alerts, and Minimum Order Quantity (MOQ) tracking.
+- **Unit Master:** Seeded units (`pcs`, `m`, `cm`, `mm`, `kg`, `g`, `L`, `mL`, `pack`, `box`, `roll`, `set`, `pair`) with custom unit creation.
+- **Hierarchical Locations:** Searchable nested storage tree (`Rack > Shelf > Box > Bin`).
+- **Suppliers & Purchase Sources:** Track suppliers (e.g. Amazon, Robu, Laxmi Electronic) with exact purchase URLs, notes, and store types.
+- **Quick Stock & Scanning:** Fast `+1`, `+5`, `+10` increments and ZXing barcode scanning support.
+- **Image Attachments:** Camera and gallery photo attachments for inventory components.
+
+### 2. Thermal Label Printing (Phase 2G-18, 2G-18A & 2G-18B)
+- **Physical Label Printing:** Direct Bluetooth Classic SPP printing for 50 mm × 25 mm physical thermal labels on 58 mm printers (SEZNIK Tej).
+- **Dual Protocol Drivers:** Native **TSPL** (`BITMAP`) roll formatting with gap sensing and universal **ESC/POS** (`GS v 0`) raster fallback with `GS FF` gap sensing.
+  - *TSPL Bit Polarity:* Bit `0` = black (heated), Bit `1` = white (unprinted); unused padding bits = `1` (white).
+  - *ESC/POS Bit Polarity:* Bit `1` = black (heated), Bit `0` = white (unprinted); trailing feed uses `GS FF` (`0x1D 0x0C`) to align die-cut gap to tear bar.
+- **Label Dimensions & Roll Specification:**
+  - **Size:** 50 mm × 25 mm (Width × Height).
+  - **Format:** 1-up (single label across width), 0.5-inch (12.7 mm) core, wound Face-Out (Outward).
+  - **Resolution & Dots:** 384 × 200 dots at 203 DPI (8 dots/mm) providing 48 mm active printable width on 58 mm mechanism with side margin allowance.
+  - **Calibration:** Transmissive / Gap sensing at 2 mm gap (`GAP 2 mm, 0 mm`).
+- **Identifier Single Source of Truth:** Text identifier (`ID: ...`) and embedded ZXing QR code strictly share the identical resolved value with verified fallback priority:
+  1. `item.serverId` (cloud-sync identity)
+  2. `item.barcode` (manufacturer SKU/barcode)
+  3. `item.qrCode` (user QR code)
+  4. `BM-{item.id}` (local fallback identifier)
+- **On-Screen Preview:** Live 384 × 200 dot monochrome canvas preview with copy count and printer selection.
+- **Android 12+ Permission Compatibility:** Dynamic runtime Bluetooth permission requesting (`BLUETOOTH_CONNECT`, `BLUETOOTH_SCAN`) with transparent backward compatibility on Android 4.4.
+- **Hardware Acceptance Status:**
+  - Physical raster printing, centering, and gap sensing **fully verified on physical SEZNIK Tej thermal hardware** via Windows USB queue (`SEZNIK_Tej_Raw` on `USB002`).
+  - Automated protocol serialization and layout math verified via JUnit tests (`LabelPrintingUnitTest.java`).
+  - Android Bluetooth SPP wireless printing verified in software on Samsung Galaxy S4 Mini (`08ebe4e5`) and Galaxy S23 (`RFCW31M1H0Y`), ready for pairing with `SEZNIK-TEJ_2330`.
+
+### 3. Projects & Lab Tools
+- **Project Tracking:** Manage DIY projects with a 4-tab switcher layout (Details, Parts, Images, Notes).
+- **Stock Commitments:** Automatically reserves inventory parts for ongoing projects.
+- **Lab Calculators:** Resistor color code decoders (4/5 band, SMD), Ohm's Law calculators, and electrical unit formatters.
+- **Purchase Orders:** Manage POs, order lines, and receiving workflows.
+- **Operations Dashboard:** Centralized view of pending reorders, stock commitments, and audit histories.
+
+### 4. Sensors & Diagnostics
+- **Hardware Sensor Tools:** Compass, spirit level, orientation indicator, and motion sensor readouts.
+- **Infrared Transmitter:** Consumer IR blaster testing on supported Samsung hardware (`ConsumerIrManager`).
+- **Device Diagnostics:** System architecture, memory, battery, storage, and network interface inspect tools.
+
+---
+
+## 🏗 Technology Stack
+
+- **Language:** Native Java (JDK 17 host compiler targeting `-source 1.7 -target 1.7`)
+- **UI Framework:** Standard Android Platform Widgets (`android.widget.*`, `@android:style/Theme.Light`)
+- **Libraries:**
+  - `com.google.zxing:core:3.3.0` (Offline QR code matrix generation)
+  - `junit:junit:4.13.2` (Host JVM unit tests)
+- **Persistence:** Local SQLite (`benchmate.db`), current `DATABASE_VERSION = 14`
+- **Target Hardware Profiles:**
+  - **Samsung Galaxy S4 Mini** (GT-I9192, Android 4.4.2, API 19, `armeabi-v7a`, 540 × 960 px, 240 DPI)
+  - **Samsung Galaxy S23** (SM-S911B, Android 16, One UI 8.5, API 36, `arm64-v8a`, 1080 × 2340 px, 420 DPI)
+- **SDK Target:** `minSdkVersion 16` | `compileSdkVersion 33` | `targetSdkVersion 33`
+
+---
+
+## 🚀 Build & Test Commands
+
+Build and test using the included Gradle wrapper (`gradlew.bat`):
+
+### 1. Compile Debug APK
+```powershell
+.\gradlew.bat clean assembleDebug
+```
+*Generated APK:* `app\build\outputs\apk\debug\app-debug.apk`
+
+### 2. Run Automated Unit Tests
+```powershell
+.\gradlew.bat testDebugUnitTest
+```
+*HTML Test Report:* `app\build\reports\tests\testDebugUnitTest\index.html`
+
+### 3. Combined Verification
+```powershell
+.\gradlew.bat clean assembleDebug testDebugUnitTest
+```
+
+---
+
+## 📱 Physical Device Testing (ADB)
+
+- **ADB Path:** `F:\Android\SDK\platform-tools\adb.exe`
+- **Connected Devices:**
+  - **Samsung Galaxy S4 Mini:** Serial `08ebe4e5`, Android 4.4.2 (API 19) — Verified clean install & run.
+  - **Samsung Galaxy S23:** Serial `RFCW31M1H0Y`, Android 16 (API 36, One UI 8.5) — Verified clean install & run.
+- **SEZNIK Tej 58mm Thermal Printer:**
+  - **Windows USB Interface:** Connected on `USB002` (VID `5958`, PID `0150`, Device `YXWL  Y50-SEZNIK`). Raw TSPL label dispatch verified via `winspool.drv` queue `SEZNIK_Tej_Raw`.
+  - **Android Bluetooth SPP Interface:** Pending mobile Bluetooth pairing to test device.
+
+### Common ADB Commands
+
+```powershell
+$adb = "F:\Android\SDK\platform-tools\adb.exe"
+
+# Check connected devices
+& $adb devices -l
+
+# Install on Samsung Galaxy S4 Mini
+& $adb -s 08ebe4e5 install -r app\build\outputs\apk\debug\app-debug.apk
+
+# Install on Samsung Galaxy S23
+& $adb -s RFCW31M1H0Y push app\build\outputs\apk\debug\app-debug.apk /data/local/tmp/app-debug.apk
+& $adb -s RFCW31M1H0Y shell pm install -r -d /data/local/tmp/app-debug.apk
+
+# Launch MainActivity
+& $adb shell am start -n com.chida.benchmate/.activity.MainActivity
+
+# View runtime errors
+& $adb logcat -d -s AndroidRuntime:E
+```
+
+---
+
+## 📖 Documentation Architecture & Agent Instructions
+
+BenchMate enforces a synchronized three-tier documentation structure:
+- **`AGENTS.md`**: Authoritative development rules, architecture contracts, safety constraints, printer verification rules, and Definition of Done.
+- **`skill.md`**: Reusable technical playbooks, cookbooks, debugging guides, and feature maps.
+- **`README.md`**: Human-readable overview, module inventory, hardware profiles, build instructions, and changelog.
+
+---
+
+## 📜 Change History
+
+- **Phase 2G-16 & 2G-16A:** Added `purchase_sources` master table (`DATABASE_VERSION = 13`), supplier URLs, and electronic component vendor seeds in India.
+- **Phase 2G-17 & 2G-17A:** Upgraded database to `DATABASE_VERSION = 14`. Migrated quantities to `DOUBLE`, added `units` master table (`pcs`, `m`, `cm`, `mm`, `kg`, etc.), hierarchical location trees, and image attachments.
+- **Phase 2G-18 & 2G-18A:** Added Bluetooth thermal printing for 50 mm × 25 mm labels on 58 mm printers (SEZNIK Tej) with dual TSPL / ESC/POS raster modes and ZXing QR code generation. Reconciled protocol audit against actual source code and automated tests.
+- **Phase 2G-18B:** Hardened single codebase for dual-device compatibility across Samsung Galaxy S4 Mini (API 19) and Samsung Galaxy S23 (Android 16 / One UI 8.5). Implemented Android 12+ runtime Bluetooth permission flows.
+- **Phase 2G-18C:** Windows USB hardware discovery and protocol validation on physical SEZNIK Tej printer (`USB002`). Calibrated ESC/POS raster bit-image rendering and `GS FF` gap sensing.
+- **Phase 2G-18D:** Deconstructed OEM driver package (`Driver Tej Y50P` / `Y50PUNI.dll`) and protocol binaries (`libapp.so`). Integrated manufacturer vendor sequences for label mode pre-print alignment (`1F 11 51`), post-print gap positioning (`1D 0C` + `1F 11 50`), and tear-off advancement (`ESC J 80`). Verified with 9/9 passing unit tests and deployed to S23 and S4 Mini.

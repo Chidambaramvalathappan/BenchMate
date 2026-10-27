@@ -1,0 +1,15 @@
+*.iml
+.gradle
+/local.properties
+/.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+scratch/
+.system_generated/
+app/build/
+SEZNIK_Tej_Raw
+lib/

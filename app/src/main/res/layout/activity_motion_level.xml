@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Motion &amp; Level"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:paddingBottom="8dp" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- SPIRIT LEVEL SECTION -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="SPIRIT LEVEL"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"/>
+            
+            <TextView
+                android:id="@+id/txtSpiritLevelVisual"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="       ┌─────────────┐\n       │      ●      │\n       │─────────────│\n       └─────────────┘"
+                android:fontFamily="monospace"
+                android:textSize="14sp"
+                android:paddingBottom="8dp"/>
+
+            <TextView
+                android:id="@+id/txtSpiritLevelData"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="X Tilt: 0.0°\nY Tilt: 0.0°\n\nStatus: LEVEL"
+                android:textSize="14sp"
+                android:paddingBottom="16dp"/>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#CCCCCC"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- COMPASS SECTION -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="COMPASS"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"/>
+
+            <LinearLayout
+                android:id="@+id/layoutCompass"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/txtCompassVisual"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="             N\n             ↑\n       W ←   ●   → E\n             ↓\n             S"
+                    android:fontFamily="monospace"
+                    android:textSize="14sp"
+                    android:paddingBottom="8dp"/>
+
+                <TextView
+                    android:id="@+id/txtCompassHeading"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Heading: 0° N"
+                    android:textSize="14sp"
+                    android:paddingBottom="16dp"/>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txtCompassUnsupported"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Compass unavailable on this device."
+                android:textSize="14sp"
+                android:textColor="#888888"
+                android:visibility="gone"
+                android:paddingBottom="16dp"/>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#CCCCCC"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- TILT SECTION -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="TILT"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"/>
+
+            <TextView
+                android:id="@+id/txtTilt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Phone Tilt\n\nX: +0.0°\nY: -0.0°\nZ: +0.0°\n\nStatus: LEVEL"
+                android:textSize="14sp"
+                android:paddingBottom="16dp"/>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#CCCCCC"
+                android:layout_marginBottom="8dp"/>
+
+            <!-- MOTION SECTION -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="MOTION"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"/>
+
+            <TextView
+                android:id="@+id/txtMotion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="STATIONARY"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:paddingBottom="16dp"/>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

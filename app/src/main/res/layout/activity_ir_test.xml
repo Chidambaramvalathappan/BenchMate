@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="BenchMate IR Test"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:paddingBottom="16dp" />
+
+    <TextView
+        android:id="@+id/txtIrStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="IR Blaster:\nChecking..."
+        android:textSize="16sp"
+        android:paddingBottom="16dp" />
+
+    <TextView
+        android:id="@+id/txtIrFrequencies"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Carrier frequency:\nChecking..."
+        android:textSize="14sp"
+        android:paddingBottom="16dp" />
+
+    <EditText
+        android:id="@+id/editFrequency"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="number"
+        android:hint="Frequency (e.g. 38000)"
+        android:text="38000"
+        android:layout_marginBottom="16dp" />
+
+    <Button
+        android:id="@+id/btnSendTest"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Send Test Signal"
+        android:layout_marginBottom="16dp" />
+
+    <TextView
+        android:id="@+id/txtTestStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Status:\nReady"
+        android:textSize="16sp" />
+
+</LinearLayout>

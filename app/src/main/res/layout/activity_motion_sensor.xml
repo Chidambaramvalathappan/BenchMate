@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="BenchMate Motion Sensor Test"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:paddingBottom="8dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingBottom="8dp">
+
+        <Button
+            android:id="@+id/btnStartTest"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Start Test" />
+
+        <Button
+            android:id="@+id/btnStopTest"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Stop Test"
+            android:enabled="false" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- ORIENTATION INDICATOR -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ORIENTATION"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:paddingTop="8dp"
+                android:paddingBottom="4dp"/>
+            <TextView
+                android:id="@+id/txtOrientation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="N/A"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:paddingBottom="16dp"/>
+
+            <!-- ACCELEROMETER -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ACCELEROMETER"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:paddingBottom="4dp"/>
+            <TextView
+                android:id="@+id/txtAccelStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Checking..."
+                android:paddingBottom="4dp"/>
+            <TextView
+                android:id="@+id/txtAccelLive"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="X: 0.00 m/s²\nY: 0.00 m/s²\nZ: 0.00 m/s²"
+                android:fontFamily="monospace"
+                android:paddingBottom="4dp"/>
+            <TextView
+                android:id="@+id/txtAccelDetails"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="12sp"
+                android:paddingBottom="16dp"/>
+
+            <!-- GYROSCOPE -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="GYROSCOPE"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:paddingBottom="4dp"/>
+            <TextView
+                android:id="@+id/txtGyroStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Checking..."
+                android:paddingBottom="4dp"/>
+            <TextView
+                android:id="@+id/txtGyroLive"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="X: 0.00 rad/s\nY: 0.00 rad/s\nZ: 0.00 rad/s"
+                android:fontFamily="monospace"
+                android:paddingBottom="4dp"/>
+            <TextView
+                android:id="@+id/txtGyroDetails"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="12sp"
+                android:paddingBottom="16dp"/>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

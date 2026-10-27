@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="COMPASS"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:paddingBottom="16dp" />
+
+    <TextView
+        android:id="@+id/txtCompassStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Status:\nInitializing..."
+        android:textSize="16sp"
+        android:textColor="#CC0000"
+        android:paddingBottom="16dp"/>
+
+    <TextView
+        android:id="@+id/txtHeading"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Heading:\n--"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:paddingBottom="8dp"/>
+
+    <TextView
+        android:id="@+id/txtDirection"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Direction:\n--"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:paddingBottom="16dp"/>
+
+    <!-- Compass Visual -->
+    <TextView
+        android:id="@+id/txtCompassVisual"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="    N\n  W   E\n    S"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:typeface="monospace"
+        android:gravity="center"
+        android:paddingBottom="24dp"/>
+
+    <TextView
+        android:id="@+id/txtGpsBearing"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="GPS Bearing:\n--"
+        android:textSize="16sp"
+        android:paddingBottom="16dp"/>
+
+</LinearLayout>
