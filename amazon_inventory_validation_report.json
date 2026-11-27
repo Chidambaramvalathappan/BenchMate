@@ -1,0 +1,319 @@
+{
+  "metadata": {
+    "validationTimestamp": "2026-10-28T09:09:38.118074Z",
+    "inventoryFile": {
+      "source": "Amazon.in",
+      "schemaVersion": "1.1",
+      "importType": "historical_purchase_inventory",
+      "period": {
+        "from": "2022-10-28",
+        "to": "2026-10-28"
+      },
+      "currency": "INR",
+      "generatedAt": "2026-10-28T08:52:00Z",
+      "totalItemsInJson": 221,
+      "declaredSummary": {
+        "uniqueOrders": 141,
+        "uniqueOrderItems": 221,
+        "inventoryRecords": 221,
+        "recordsNeedingReview": 104
+      }
+    },
+    "historyFile": {
+      "source": "Amazon.in",
+      "schemaVersion": "1.1",
+      "period": {
+        "from": "2022-10-28",
+        "to": "2026-10-28"
+      },
+      "currency": "INR",
+      "generatedAt": "2026-10-28T08:52:00Z",
+      "totalOrdersInJson": 201
+    }
+  },
+  "integrityChecks": {
+    "inventoryItemCount": 221,
+    "uniqueImportRecordIds": 221,
+    "hasDuplicateImportRecordIds": false,
+    "historyOrderCount": 201,
+    "historyInPeriodOrderCount": 156,
+    "historyOutOfPeriodOrderCount": 45,
+    "historyTotalLineItems": 293,
+    "historyIncludedInInventoryLineItems": 221,
+    "historyExcludedLineItems": 72,
+    "exactCountMatchInventoryVsHistoryIncluded": true,
+    "crossReferenceIdMismatchCount": 0
+  },
+  "inventoryCompliance": {
+    "allRecordsUnverified": true,
+    "nonUnverifiedRecordIds": [],
+    "allOwnershipUnconfirmed": true,
+    "ownershipConfirmedRecordIds": [],
+    "allConditionsUnknown": true,
+    "nonUnknownConditionRecordIds": [],
+    "zeroQuantityRecordCount": 1,
+    "zeroQuantityRecords": [
+      {
+        "importRecordId": "AMZ-404-5020677-3633139-B0D1FZQLYD-1",
+        "productName": "AMBRANE USB Type C Female to USB Male OTG Adapter with 5 Gbps High-Speed Data Transfer, Compatible with Laptops, Tablets, Smartphone, Chargers and More Devices (AOTG-A1, Grey)",
+        "quantityPurchased": 0,
+        "itemTotal": 0.0,
+        "asin": "B0D1FZQLYD"
+      }
+    ],
+    "needsReviewCount": 104,
+    "needsReviewRecordsSummary": {
+      "total": 104,
+      "reasonsBreakdown": {
+        "returnRequestedNoRefundRecorded": 7,
+        "returnStatusUnknown": 16,
+        "unclassifiedCategory": 86,
+        "orderAuthorizedNotShipped": 8
+      }
+    }
+  },
+  "historyExclusions": {
+    "totalExcludedLines": 72,
+    "reasons": {
+      "outside_requested_period": 55,
+      "cancelled_before_fulfilment": 13,
+      "fully_returned_and_refunded": 4
+    },
+    "cancelledOrdersSample": [
+      {
+        "sourceOrderId": "171-6481526-1436318",
+        "orderDate": "2022-03-13",
+        "productName": "Fujifilm Instax Mini 11 Instant Camera (Blush Pink) Gift Box",
+        "unitPrice": 6499.0
+      },
+      {
+        "sourceOrderId": "171-1461383-7826745",
+        "orderDate": "2022-11-10",
+        "productName": "TheGiftKart Flip Back Cover Case for Redmi Note 11 / Note 11s | Dual-Color Leather Finish | Inbuilt Stand & Pockets | Wallet Style Flip Back Case Cover for Redmi Note 11 / Note 11s (Blue & Brown)",
+        "unitPrice": 299.0
+      },
+      {
+        "sourceOrderId": "408-9172610-5945110",
+        "orderDate": "2023-04-21",
+        "productName": "Eureka Forbes Multi Clean Vacuum Cleaner",
+        "unitPrice": 3299.0
+      },
+      {
+        "sourceOrderId": "402-4622177-6879525",
+        "orderDate": "2023-05-20",
+        "productName": "A rtistque Liquid Silicone Flexible with Camera Protection Soft Back Cover Case for Samsung Galaxy A52 / A52S 5G - Purple",
+        "unitPrice": 254.0
+      },
+      {
+        "sourceOrderId": "403-6565276-1917921",
+        "orderDate": "2023-09-19",
+        "productName": "TP-Link Next-Gen Wi-Fi 6 AX3000 Mbps Gigabit Dual Band Smart Wireless Router, OneMesh Supported, Dual-Core CPU,HomeShield, Ideal for Gaming Xbox/PS4/Steam, Plug and Play (Archer AX53), Black",
+        "unitPrice": 5999.0
+      }
+    ],
+    "refundedOrdersSample": [
+      {
+        "sourceOrderId": "407-9485075-9569111",
+        "orderDate": "2022-04-04",
+        "productName": "STAR WORK Wooden Steel 5 Sections Adjustable Industrial Storage Rack and Shelves (Chrome , Height 5.3 ft. , Length 2.8 ft. , Dimension 1.4ft )",
+        "refundAmount": 4293.0
+      },
+      {
+        "sourceOrderId": "404-0693336-2566751",
+        "orderDate": "2023-03-22",
+        "productName": "Amazon Brand - Solimo Back Cover for Xiaomi Redmi Note 7 / Redmi Note 7 Pro/Redmi Note 7S (Silicone | Transparent)",
+        "refundAmount": 139.0
+      },
+      {
+        "sourceOrderId": "405-9945179-5160344",
+        "orderDate": "2024-01-19",
+        "productName": "Zoook Clicker WiFi Smart Home Universal Remote with Amazon Alexa | Remote for Air Conditioner | TV | DTH |Home Theatre (Black)",
+        "refundAmount": 799.0
+      },
+      {
+        "sourceOrderId": "404-4167500-0545120",
+        "orderDate": "2025-07-26",
+        "productName": "Sounce Micro to USB OTG Adapter for Fire TV Stick 4K, Keyboard, U Disk, Ethernet Adapter, Mouse USB OTG Adapter for Android Phone Tablet and More Host Devices",
+        "refundAmount": 349.0
+      }
+    ]
+  },
+  "financialValidation": {
+    "totalInventoryLineItemSum": 199803.38,
+    "subtotalAnomaliesCount": 89,
+    "subtotalAnomalies": [
+      {
+        "importRecordId": "AMZ-402-9251207-2381155-B082XDM478-1",
+        "productName": "Aptechdeals IPA Iso-Propyl Alcohol 99.9% [(CH3)2-CH-OH] CAS:",
+        "qty": 1,
+        "unitPrice": 126.28,
+        "calculatedSubtotal": 126.28,
+        "invoiceSubtotalReported": 964.42,
+        "itemTotal": 149.0,
+        "explanation": "Multi-item order invoice where itemSubtotal represents multi-line combined subtotal or line allocation"
+      },
+      {
+        "importRecordId": "AMZ-402-9251207-2381155-B0BDYVC5TD-1",
+        "productName": "SanDisk Ultra\u00ae microSDXCTM UHS-I Card, 128GB, 140MB/s R, 10 ",
+        "qty": 1,
+        "unitPrice": 838.14,
+        "calculatedSubtotal": 838.14,
+        "invoiceSubtotalReported": 964.42,
+        "itemTotal": 989.0,
+        "explanation": "Multi-item order invoice where itemSubtotal represents multi-line combined subtotal or line allocation"
+      },
+      {
+        "importRecordId": "AMZ-402-3333204-5537112-B07BRKK9JQ-1",
+        "productName": "Zebronics Zeb-Transformer Gaming Keyboard and Mouse Combo (U",
+        "qty": 1,
+        "unitPrice": 1100.84,
+        "calculatedSubtotal": 1100.84,
+        "invoiceSubtotalReported": 2082.2,
+        "itemTotal": 1299.0,
+        "explanation": "Multi-item order invoice where itemSubtotal represents multi-line combined subtotal or line allocation"
+      },
+      {
+        "importRecordId": "AMZ-402-3333204-5537112-B08K9PX15C-1",
+        "productName": "Zebronics Zeb Wonderbar 10 USB Powered 2.0 Computer Speaker ",
+        "qty": 1,
+        "unitPrice": 719.5,
+        "calculatedSubtotal": 719.5,
+        "invoiceSubtotalReported": 2082.2,
+        "itemTotal": 849.0,
+        "explanation": "Multi-item order invoice where itemSubtotal represents multi-line combined subtotal or line allocation"
+      },
+      {
+        "importRecordId": "AMZ-402-3333204-5537112-B09SWDQCKM-1",
+        "productName": "Cosmic Byte Equinox RGB Mousepad with 4 Port USB Hub, 1000x3",
+        "qty": 1,
+        "unitPrice": 1270.34,
+        "calculatedSubtotal": 1270.34,
+        "invoiceSubtotalReported": 2083.06,
+        "itemTotal": 1499.0,
+        "explanation": "Multi-item order invoice where itemSubtotal represents multi-line combined subtotal or line allocation"
+      },
+      {
+        "importRecordId": "AMZ-402-3333204-5537112-B0B4MYB5N5-1",
+        "productName": "SanDisk \u00ae Ultra Curve USB 3.2 32GB 100MB/s R Black",
+        "qty": 1,
+        "unitPrice": 261.86,
+        "calculatedSubtotal": 261.86,
+        "invoiceSubtotalReported": 2082.2,
+        "itemTotal": 309.0,
+        "explanation": "Multi-item order invoice where itemSubtotal represents multi-line combined subtotal or line allocation"
+      },
+      {
+        "importRecordId": "AMZ-402-3333204-5537112-B0BDYVC5TD-1",
+        "productName": "SanDisk Ultra\u00ae microSDXCTM UHS-I Card, 128GB, 140MB/s R, 10 ",
+        "qty": 1,
+        "unitPrice": 812.72,
+        "calculatedSubtotal": 812.72,
+        "invoiceSubtotalReported": 2083.06,
+        "itemTotal": 959.0,
+        "explanation": "Multi-item order invoice where itemSubtotal represents multi-line combined subtotal or line allocation"
+      },
+      {
+        "importRecordId": "AMZ-402-5038700-2093921-B0819ZZK5K-1",
+        "productName": "SanDisk Ultra Dual Drive Go USB Type C Pendrive for Mobile (",
+        "qty": 1,
+        "unitPrice": 897.46,
+        "calculatedSubtotal": 897.46,
+        "invoiceSubtotalReported": 1829.8,
+        "itemTotal": 1059.0,
+        "explanation": "Multi-item order invoice where itemSubtotal represents multi-line combined subtotal or line allocation"
+      },
+      {
+        "importRecordId": "AMZ-402-5038700-2093921-B0BDYVC5TD-1",
+        "productName": "SanDisk Ultra\u00ae microSDXCTM UHS-I Card, 128GB, 140MB/s R, 10 ",
+        "qty": 1,
+        "unitPrice": 761.86,
+        "calculatedSubtotal": 761.86,
+        "invoiceSubtotalReported": 1829.8,
+        "itemTotal": 899.0,
+        "explanation": "Multi-item order invoice where itemSubtotal represents multi-line combined subtotal or line allocation"
+      },
+      {
+        "importRecordId": "AMZ-402-6607864-9324323-B073Y686P5-1",
+        "productName": "Elv Desktop Cell Phone Tabletop Stand Tablet Stand, Aluminum",
+        "qty": 1,
+        "unitPrice": 126.27,
+        "calculatedSubtotal": 126.27,
+        "invoiceSubtotalReported": 361.86,
+        "itemTotal": 149.0,
+        "explanation": "Multi-item order invoice where itemSubtotal represents multi-line combined subtotal or line allocation"
+      },
+      {
+        "importRecordId": "AMZ-402-6607864-9324323-B082LSVT4B-1",
+        "productName": "Ambrane Unbreakable 60W / 3A Fast Charging 1.5m Braided Type",
+        "qty": 1,
+        "unitPrice": 151.69,
+        "calculatedSubtotal": 151.69,
+        "invoiceSubtotalReported": 361.86,
+        "itemTotal": 179.0,
+        "explanation": "Multi-item order invoice where itemSubtotal represents multi-line combined subtotal or line allocation"
+      },
+      {
+        "importRecordId": "AMZ-402-6607864-9324323-B085HY1DGR-1",
+        "productName": "Sounce Spiral Charger Cable Protector Data Cable Saver Charg",
+        "qty": 1,
+        "unitPrice": 83.9,
+        "calculatedSubtotal": 83.9,
+        "invoiceSubtotalReported": 361.86,
+        "itemTotal": 99.0,
+        "explanation": "Multi-item order invoice where itemSubtotal represents multi-line combined subtotal or line allocation"
+      },
+      {
+        "importRecordId": "AMZ-402-0497825-2324367-B07HHB9V3C-1",
+        "productName": "Lify Fabric Shoe Bags (Set of 6) (Transparent & Navy Blue)",
+        "qty": 1,
+        "unitPrice": 168.64,
+        "calculatedSubtotal": 168.64,
+        "invoiceSubtotalReported": 3005.93,
+        "itemTotal": 199.0,
+        "explanation": "Multi-item order invoice where itemSubtotal represents multi-line combined subtotal or line allocation"
+      },
+      {
+        "importRecordId": "AMZ-402-0497825-2324367-B08HN9Q2SZ-1",
+        "productName": "Wipro 16A Wi-Fi Smart Plug with Energy Monitoring- Suitable ",
+        "qty": 1,
+        "unitPrice": 804.24,
+        "calculatedSubtotal": 804.24,
+        "invoiceSubtotalReported": 3005.93,
+        "itemTotal": 949.0,
+        "explanation": "Multi-item order invoice where itemSubtotal represents multi-line combined subtotal or line allocation"
+      },
+      {
+        "importRecordId": "AMZ-402-0497825-2324367-B0B9JZH5ZQ-1",
+        "productName": "Eureka Forbes Sure from Forbes Easy Clean NXT Handheld Vacuu",
+        "qty": 1,
+        "unitPrice": 2033.05,
+        "calculatedSubtotal": 2033.05,
+        "invoiceSubtotalReported": 3005.93,
+        "itemTotal": 2399.0,
+        "explanation": "Multi-item order invoice where itemSubtotal represents multi-line combined subtotal or line allocation"
+      }
+    ],
+    "subtotalAnomalyExplanation": "In 89 records, itemSubtotal in the invoice represents the combined bundle subtotal for all items on that invoice rather than unitPrice * qty. The itemTotal and unitPrice accurately reflect the individual product cost."
+  },
+  "databaseCollisions": {
+    "existingInventoryCountInDatabase": 1,
+    "matchedCollisions": [],
+    "hasCollision": false
+  },
+  "sourceFolderAudit": {
+    "folderPath": "C:\\Users\\chida\\Downloads\\Your Orders",
+    "targetShippingAddress": "Chidambaram Valathappan, 3b, 3rd Floor, Blue Leaf Avenue, Kalyanasundharam Street, Molagoundanpalayam, ERODE, TAMIL NADU 638002, India",
+    "rawCsvTotalRows": 826,
+    "rawCsvBlueLeafRows": 309,
+    "rawCsvBlueLeafUniqueOrders": 210,
+    "healthAndBeautyRowsExcluded": 16,
+    "nonHealthAndBeautyRows": 293,
+    "nonHealthAndBeautyUniqueOrders": 201,
+    "inPeriodNonHealthAndBeautyRows": 236,
+    "inPeriodCancelledRowsExcluded": 12,
+    "inPeriodFullyRefundedRowsExcluded": 3,
+    "inPeriodZeroQtyCandidateExcluded": 1,
+    "finalActiveCandidateInventoryItems": 220,
+    "addressIntegrityVerified": "100% of the 201 orders and 221 inventory records match the exact Blue Leaf Avenue address specified by user"
+  }
+}

@@ -37,6 +37,7 @@ public class InventoryActivity extends Activity {
 
     private ListView listInventory;
     private EditText editSearch;
+    private Button btnScan;
     private Button btnAdd;
     private Spinner spinStockFilter;
     private Spinner spinCategoryFilter;
@@ -70,7 +71,18 @@ public class InventoryActivity extends Activity {
 
         listInventory = (ListView) findViewById(R.id.listInventory);
         editSearch = (EditText) findViewById(R.id.editSearch);
+        btnScan = (Button) findViewById(R.id.btnScan);
         btnAdd = (Button) findViewById(R.id.btnAdd);
+
+        if (btnScan != null) {
+            btnScan.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Intent intent = new Intent(InventoryActivity.this, ScanAuditActivity.class);
+                    startActivity(intent);
+                }
+            });
+        }
         spinStockFilter = (Spinner) findViewById(R.id.spinStockFilter);
         spinCategoryFilter = (Spinner) findViewById(R.id.spinCategoryFilter);
         spinLocationFilter = (Spinner) findViewById(R.id.spinLocationFilter);

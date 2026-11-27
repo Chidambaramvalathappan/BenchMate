@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F5F5F5">
+
+    <!-- Top Action Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="#212121"
+        android:padding="8dp"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Barcode &amp; QR Stock Audit"
+            android:textColor="#FFFFFF"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnToggleTorch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Torch: OFF"
+            android:textSize="12sp"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp" />
+
+        <Button
+            android:id="@+id/btnManualInput"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Manual"
+            android:textSize="12sp"
+            android:layout_marginLeft="4dp"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp" />
+
+    </LinearLayout>
+
+    <!-- Camera / Viewport Section -->
+    <FrameLayout
+        android:id="@+id/containerCamera"
+        android:layout_width="match_parent"
+        android:layout_height="220dp"
+        android:background="#000000">
+
+        <com.chida.benchmate.scanner.CameraPreview
+            android:id="@+id/cameraPreview"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Simple targeting reticle / scan window -->
+        <View
+            android:layout_width="240dp"
+            android:layout_height="140dp"
+            android:layout_gravity="center"
+            android:background="#3300FF00" />
+
+        <!-- Status banner over camera -->
+        <TextView
+            android:id="@+id/txtScanBanner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:background="#AA000000"
+            android:textColor="#00E676"
+            android:textSize="13sp"
+            android:padding="6dp"
+            android:gravity="center"
+            android:text="Aim camera at label QR code or 1D barcode" />
+
+    </FrameLayout>
+
+    <!-- Main Content Area: Matched Item & Stock Audit Form -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <!-- Empty / Standby Prompt Card -->
+            <TextView
+                android:id="@+id/txtStandbyPrompt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="No item scanned yet.\nScan a BenchMate 50x25mm label, vendor barcode, or tap 'Manual' to type an ID."
+                android:textColor="#757575"
+                android:textSize="14sp"
+                android:gravity="center"
+                android:padding="24dp" />
+
+            <!-- Matched Item Details Card -->
+            <LinearLayout
+                android:id="@+id/cardItemDetails"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="#FFFFFF"
+                android:padding="12dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <ImageView
+                        android:id="@+id/imgItemThumb"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:scaleType="centerCrop"
+                        android:background="#EEEEEE"
+                        android:visibility="gone"
+                        android:layout_marginRight="10dp" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/txtItemName"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Item Name"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:textColor="#212121" />
+
+                        <TextView
+                            android:id="@+id/txtItemIdentifier"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="ID: BM-1002"
+                            android:textSize="13sp"
+                            android:textColor="#0288D1"
+                            android:textStyle="bold"
+                            android:layout_marginTop="2dp" />
+
+                        <TextView
+                            android:id="@+id/txtItemLocation"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Loc: Rack 1 / Box A"
+                            android:textSize="12sp"
+                            android:textColor="#616161"
+                            android:layout_marginTop="2dp" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#E0E0E0"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="10dp" />
+
+                <!-- Current Stock Information -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Current Recorded Stock:"
+                        android:textSize="14sp"
+                        android:textColor="#424242" />
+
+                    <TextView
+                        android:id="@+id/txtCurrentStock"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="100 pcs"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:textColor="#2E7D32"
+                        android:gravity="end" />
+
+                </LinearLayout>
+
+                <!-- Stock Audit Section -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="PHYSICAL AUDIT COUNT"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="#E65100"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="4dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <Button
+                        android:id="@+id/btnAuditStepMinus"
+                        android:layout_width="48dp"
+                        android:layout_height="wrap_content"
+                        android:text="-1"
+                        android:textSize="14sp" />
+
+                    <EditText
+                        android:id="@+id/editCountedQty"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:hint="Counted Qty"
+                        android:inputType="numberDecimal"
+                        android:textSize="18sp"
+                        android:gravity="center"
+                        android:layout_marginLeft="6dp"
+                        android:layout_marginRight="6dp" />
+
+                    <Button
+                        android:id="@+id/btnAuditStepPlus"
+                        android:layout_width="48dp"
+                        android:layout_height="wrap_content"
+                        android:text="+1"
+                        android:textSize="14sp" />
+
+                </LinearLayout>
+
+                <!-- Difference Feedback Row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Adjustment Variance:"
+                        android:textSize="13sp"
+                        android:textColor="#424242" />
+
+                    <TextView
+                        android:id="@+id/txtDifference"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="0 (No Change)"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:textColor="#424242"
+                        android:gravity="end" />
+
+                </LinearLayout>
+
+                <!-- Commit Buttons -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="14dp">
+
+                    <Button
+                        android:id="@+id/btnViewDetails"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Full Details"
+                        android:textSize="13sp" />
+
+                    <Button
+                        android:id="@+id/btnConfirmAudit"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1.4"
+                        android:text="Apply Count"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:layout_marginLeft="8dp" />
+
+                </LinearLayout>
+
+                <!-- Scan Next Action -->
+                <Button
+                    android:id="@+id/btnScanNext"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Scan Next Item"
+                    android:layout_marginTop="8dp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>
+

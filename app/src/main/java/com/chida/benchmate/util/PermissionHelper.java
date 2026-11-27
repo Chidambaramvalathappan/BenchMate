@@ -32,6 +32,18 @@ public class PermissionHelper {
     }
 
     /**
+     * Determines whether Camera operations are permitted.
+     * On Android < 6.0 (API < 23), manifest declaration is sufficient.
+     * On Android 6.0+ (API >= 23), CAMERA runtime permission is checked.
+     */
+    public static boolean hasCameraPermission(Context context) {
+        if (Build.VERSION.SDK_INT < 23) {
+            return true;
+        }
+        return context.checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    /**
      * Returns the array of modern Bluetooth permissions required on Android 12+ (API 31+).
      */
     public static String[] getRequiredBluetoothPermissions() {

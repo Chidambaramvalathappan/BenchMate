@@ -23,10 +23,12 @@ import com.chida.benchmate.model.Location;
 
 import java.util.List;
 import java.util.Stack;
+import com.chida.benchmate.printer.BoxLabelLayoutBuilder;
 
 public class LocationHierarchyActivity extends Activity {
     private TextView textBreadcrumbs;
     private Button btnSelectCurrent;
+    private Button btnPrintBoxLabel;
     private Button btnAddChildLocation;
     private ListView listChildren;
 
@@ -44,8 +46,29 @@ public class LocationHierarchyActivity extends Activity {
 
         textBreadcrumbs = (TextView) findViewById(R.id.textBreadcrumbs);
         btnSelectCurrent = (Button) findViewById(R.id.btnSelectCurrent);
+        btnPrintBoxLabel = (Button) findViewById(R.id.btnPrintBoxLabel);
         btnAddChildLocation = (Button) findViewById(R.id.btnAddChildLocation);
         listChildren = (ListView) findViewById(R.id.listChildren);
+
+        btnPrintBoxLabel.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (hierarchyStack.isEmpty()) {
+                    Toast.makeText(LocationHierarchyActivity.this, "Select a location or box first.", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                Location selected = hierarchyStack.peek();
+                String boxId = BoxLabelLayoutBuilder.resolveBoxIdentifier(selected, null);
+                String fullPath = repository.getFullPath(selected.id);
+
+                Intent printIntent = new Intent(LocationHierarchyActivity.this, LabelPrintActivity.class);
+                printIntent.putExtra(LabelPrintActivity.EXTRA_BOX_ID, boxId);
+                printIntent.putExtra(LabelPrintActivity.EXTRA_BOX_TITLE, selected.name);
+                printIntent.putExtra(LabelPrintActivity.EXTRA_BOX_CATEGORY, "Storage Box");
+                printIntent.putExtra(LabelPrintActivity.EXTRA_BOX_LOC_PATH, fullPath);
+                startActivity(printIntent);
+            }
+        });
 
         btnSelectCurrent.setOnClickListener(new View.OnClickListener() {
             @Override

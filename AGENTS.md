@@ -262,3 +262,129 @@ When rules from reference projects or general practices appear to conflict, reso
 - Implemented sequential single-label batch execution with inter-label pacing in `LabelPrintActivity.java`, ensuring each label's complete buffer and gap feed cycle concludes cleanly without RFCOMM buffer overruns or printer timeouts regardless of copy count (1, 2, 3, 5+).
 - Updated `LabelPrintingUnitTest.java` byte assertions to cover the full protocol frame (all 9 unit tests passing 100%).
 - Successfully compiled debug APK and deployed to both Samsung Galaxy S23 (`RFCW31M1H0Y`) and Galaxy S4 Mini (`08ebe4e5`).
+
+### Phase 2G-19 — Barcode / QR Scanner & Quick Stock Auditing
+- Implemented camera-based optical barcode/QR scanning and interactive physical stock auditing.
+- Preserved native Java/XML and Android API 19 backward compatibility without introducing heavy modern architecture components.
+- Added `BarcodeLookupHelper.java` providing decoupled identifier resolution and variance calculations:
+  - Strict priority order matching: `serverId` -> `barcode` -> `qrCode` -> `BM-{id}` fallback.
+  - Handled single, multi-match, and not-found states gracefully.
+- Created `CameraPreview.java` utilizing Android's native `android.hardware.Camera` SurfaceView and `com.google.zxing:core:3.3.0` (`MultiFormatReader` + `PlanarYUVLuminanceSource` + `HybridBinarizer`).
+  - Implemented automatic camera release in `surfaceDestroyed` and `onPause` to prevent resource/battery drain.
+  - Implemented 2000 ms scan cooldown to prevent continuous repeated triggers.
+  - Supported torch toggle and continuous auto-focus.
+- Created `ScanAuditActivity.java` and `activity_scan_audit.xml`:
+  - Camera viewport with targeting reticle and scan status banner.
+  - Live item card showing item thumbnail, name, resolved identifier, location, and formatted current stock.
+  - Physical audit controls: counted quantity entry, unit-aware step adjustment buttons (+/-1 or +/-0.1), live variance calculation (`Diff: ...`).
+  - Confirmation dialog with explicit delta preview before committing.
+  - Reused `InventoryRepository.adjustStock()` to persist changes and record `StockHistory` audit trails without changing `DATABASE_VERSION = 14`.
+  - Manual entry fallback dialog when camera is unavailable or denied.
+- Updated `MainActivity.java` and `InventoryActivity.java` to launch `ScanAuditActivity`.
+- Added automated JUnit tests in `BarcodeLookupUnitTest.java` (8 tests passing 100%; total 17/17 suite tests passing).
+- Clean Gradle build succeeded (`assembleDebug`).
+
+### Phase 2G-20 — End-to-End Mobile Thermal Printing, Optical Scanning & Stock Audit Validation
+- Connected physical hardware: Samsung Galaxy M30 (`SM-M305F`, Android 10 / API 29, serial `3200ecaa4e53761f`) and Samsung Galaxy S23 (`SM-S911B`, Android 16 / API 36, serial `RFCW31M1H0Y`).
+- Deployed latest `app-debug.apk` to Samsung Galaxy S23 (`RFCW31M1H0Y`) cleanly via ADB.
+- Verified runtime permissions on S23: `CAMERA`, `BLUETOOTH_CONNECT`, and `BLUETOOTH_SCAN` granted cleanly.
+- Verified physical hardware camera integration on S23: Android Camera HAL/Unihal successfully opened camera 0 (`ConfigureStreams: cameraId=0, Unihal is bypass mode`).
+- Verified physical Bluetooth pairing on S23: Phone is bonded to the target thermal printer (`SEZNIK-TEJ_2330`, SPP UUID `00001101-0000-1000-8000-00805f9b34fb`).
+- **Physical Device Validation on Samsung Galaxy S23 (`SM-S911B`, Android 16 / API 36):**
+  1. **Bluetooth Label Printing:** **USER-VERIFIED PASS** — Printed physical label through paired `SEZNIK-TEJ_2330` printer using ESC/POS raster mode.
+  2. **Optical QR Scanning & Item Resolution:** **USER-VERIFIED PASS** — Scanned the printed QR code via `ScanAuditActivity` and resolved the inventory item card.
+  3. **Stock-Audit Workflow:** **USER-VERIFIED PASS** — Successfully walked through the counted quantity adjustment flow and confirmed the adjustment.
+- Database schema and offline operation preserved: `DATABASE_VERSION = 14`.
+- All 17 automated unit tests continue to pass 100%. Native Java 7 and API 19 backward compatibility preserved.
+
+
+
+### Phase 2G-21 — Inventory Completeness Audit & Compact Box Label Design
+- Conducted exhaustive functional and architectural audit of all BenchMate inventory sub-modules (Item management, Box/Location storage, Quantity/Stock history, Projects/BOM, Purchasing/Orders, Operations Dashboard, Offline Sync-Queue, Tests & Quality).
+- Documented findings in `docs/PHASE_2G21_INVENTORY_AUDIT.md`.
+- Fixed potential `locationId` conditional omission bug in `InventoryRepository.java` (`updateItem()` and `addItem()`).
+- Designed and implemented dedicated `BoxLabelLayoutBuilder.java` for 50 mm x 25 mm (384 x 152 dot active raster window at 203 DPI) container/box labels:
+  - High-visibility primary Box Identifier header (e.g. `BOX-001`).
+  - Container Title / Name (e.g. `Fasteners & Screws`).
+  - Category / Item Count banner (e.g. `Hardware | 12 items`).
+  - 108 x 108 dot QR code encoding the Box Identifier with quiet zone margins.
+  - Bottom location path hierarchy footer (e.g. `Loc: Workshop > Shelf 1`).
+  - Zero raster bleed across 2 mm gap.
+- Integrated Box Label printing support into `LabelPrintActivity.java` via intent extras (`EXTRA_BOX_ID`, `EXTRA_BOX_TITLE`, `EXTRA_BOX_CATEGORY`, etc.).
+- Integrated "Print Box Label" action and button into `LocationHierarchyActivity.java` and `activity_location_hierarchy.xml`.
+- Added automated unit test suite `BoxLabelPrintingUnitTest.java` (3 new tests covering dimensions, identifier fallback resolution, and text truncation with ellipsis).
+- Full automated test suite passes 100% (20/20 unit tests across 4 test classes).
+- Clean Gradle debug build succeeded (`assembleDebug`, APK generated). Database schema preserved at `DATABASE_VERSION = 14`.
+
+### Phase 2G-22 — Amazon Historical Inventory Validation, Field Mapping & Device Import
+- Conducted deep forensic validation of Amazon historical purchase data (`blue_leaf_orders_inventory.json` & `blue_leaf_orders_history.json`).
+- Verified 100% address integrity against `C:\Users\chida\Downloads\Your Orders`: exactly 201 orders and 221 inventory records match the user's specific address (`Chidambaram Valathappan, 3b, 3rd Floor, Blue Leaf Avenue, Kalyanasundharam Street, Molagoundanpalayam, ERODE 638002`).
+- Generated validation report `amazon_inventory_validation_report.json` and documented full SQLite field mapping in `benchmate_amazon_field_mapping.md`.
+- Executed atomic SQLite transaction importing 220 purchase candidates into `inventory` under supplier `"Amazon.in"` (`purchase_sources`).
+- Preserved strict candidate rules: all records designated `UNVERIFIED`, `ownershipConfirmed: false`, and `condition: UNKNOWN`.
+- Excluded cancelled (13), refunded (4), and out-of-period orders (55) from inventory. Excluded 1 zero-quantity record.
+- Preserved idempotency: verified 0 duplicate inserts on re-import attempt (`assert reinserted == 0`).
+- Generated completion report `benchmate_amazon_import_report.json`.
+- Deployed imported database directly to connected physical device **Samsung Galaxy S23** (`SM-S911B`, serial `RFCW31M1H0Y`), verified live table count: 221 items.
+- Prepared 1-click deployment script `deploy_to_s4mini.ps1` and payload `deploy_payload/benchmate.db` for Samsung Galaxy S4 Mini (`08ebe4e5`).
+
+### Phase 2G-23 — Unified Category Master & In-Use Dropdown Fix
+- Resolved issue where `InventoryEditActivity` category dropdown only displayed "Select Category" and the current item's category.
+- Added `repository.getDistinctCategories()` in `InventoryRepository.java` to fetch all distinct non-empty categories currently in use.
+- Unified `setupSpinners()` in `InventoryEditActivity.java` using a case-insensitive sorted `TreeSet` combining `inventory_categories` master records and distinct in-use categories from `inventory`.
+- Built and verified with 20/20 unit tests passing. Deployed updated APK to Samsung Galaxy S23.
+
+
+### Permanent Antigravity ↔ Asana Task Synchronization Policy
+
+- **Dedicated Board Binding:** This project (BenchMate) maps strictly to Asana Project GID `1220077989069241` (https://app.asana.com/1/1200830185862869/project/1220077989069241/list/1220078192977637). Never record tasks on another project's board or a shared hub.
+- **Mandatory Trigger Scope:** The synchronization policy applies to all sessions involving:
+  1. New feature development
+  2. Bug fixing and defect investigations
+  3. Refactoring and architectural modifications
+  4. Unit, integration, or hardware testing
+  5. Hardware peripheral and firmware integration
+  6. Documentation backfills and audits
+  7. Technical research and spike investigations
+  8. Follow-up work items and pending technical debt
+- **Autonomous Task Logging:** Antigravity must not wait for the user to explicitly say "create an Asana task". When a genuine new work item is identified, query existing tasks, create the task if absent, and record it in `ASANA_TASKS.md`.
+- **Meaningful Granularity:** Group related work into cohesive, meaningful tasks. Do not create noisy tasks for individual file reads, minor command executions, or routine code edits.
+- **Task Creation Protocol:**
+  1. Read Asana project GID `1220077989069241` from local documentation.
+  2. Query existing tasks (`POST /v1/asana/get-project-tasks`) with `projectGid: "1220077989069241"`.
+  3. Search for existing task with the same purpose.
+  4. If found, update the existing task; if not found, create a new task with clear title, technical context, acceptance criteria, and affected modules.
+  5. Record the returned task GID and permalink in `ASANA_TASKS.md`.
+- **Lifecycle Synchronization Matrix:**
+  - *New actionable work identified:* Create task in `Inbox` (or root project tasks).
+  - *Work approved and ready:* Move to `Next`.
+  - *Implementation starts:* Move to `In Progress`.
+  - *Blocked by dependency or hardware:* Move to `Waiting` with clear blocker rationale.
+  - *Work verified:* Mark completed only when actual build/test/device logs confirm success.
+  - *Requirement changes:* Update title/notes of existing task.
+  - *Work deferred:* Keep open and document reason.
+
+## Mandatory Project Tracking & Platform Coordination
+All development and agent tasks must synchronize across platforms according to the Home Lab DIY Project Management standard:
+- **Project Index:** #2
+- **Notion Master Index:** https://app.notion.com/p/DIY-Home-Projects-4078643627db800890a8e03ff8e66348
+- **Dedicated Project Notion Page:** https://app.notion.com/p/1-BenchMate-40a8643627db80d7b7e1d748f7a5dbca?source=copy_link
+- **Dedicated Asana Board:** https://app.asana.com/1/1200830185862869/project/1220077989069241/list/1220078192977637
+- **Asana Notes:** https://app.asana.com/1/1200830185862869/project/1220077989069241/note/1220078192977643
+- **Asana Files:** https://app.asana.com/1/1200830185862869/project/1220077989069241/files/1220078192985013
+- **GitHub Repository:** https://github.com/Chidambaramvalathappan/BenchMate.git
+- **OneDrive Technical Documentation:** https://1drv.ms/w/c/e35b2247afc5684f/IQATInOA8kAQRqnHxgpzpF2xAUNu-TyX0YR-MQDEHvT81xo?e=0j3AoA
+- **Google Drive Storage:** https://drive.google.com/drive/folders/1T0W9qO_hZ9YF3aC2_ZfLp9nN8m4_kX1_
+
+### Workflow Rules for Agents:
+1. **Check Asana:** Inspect the dedicated Asana board before beginning work.
+2. **Preserve Code & Database:** Never change database schema or business logic without explicit user instruction.
+3. **Update Documentation:** Keep README.md, skill.md, and this AGENTS.md in sync whenever architecture or instructions change.
+4. **Update Notion:** When meaningful milestones, features, or architecture changes occur, record them on the dedicated Notion page.
+5. **Update Asana:** Move tasks across standard sections (Inbox -> Next -> In Progress -> Waiting -> Completed) and link work back to Notion.
+### Workflow Rules for Agents:
+1. **Check Asana:** Inspect the dedicated Asana board before beginning work.
+2. **Preserve Code & Database:** Never change database schema or business logic without explicit user instruction.
+3. **Update Documentation:** Keep README.md, skill.md, and this AGENTS.md in sync whenever architecture or instructions change.
+4. **Update Notion:** When meaningful milestones, features, or architecture changes occur, record them on the dedicated Notion page.
+5. **Update Asana:** Move tasks across standard sections (Inbox -> Next -> In Progress -> Waiting -> Completed) and link work back to Notion.

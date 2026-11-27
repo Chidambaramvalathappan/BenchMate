@@ -26,6 +26,7 @@ import android.widget.Toast;
 import com.chida.benchmate.R;
 import com.chida.benchmate.db.InventoryRepository;
 import com.chida.benchmate.model.InventoryItem;
+import com.chida.benchmate.printer.BoxLabelLayoutBuilder;
 import com.chida.benchmate.printer.LabelLayoutBuilder;
 import com.chida.benchmate.printer.PrinterManager;
 import com.chida.benchmate.printer.PrinterProtocolHelper;
@@ -39,6 +40,12 @@ import java.util.List;
 public class LabelPrintActivity extends Activity {
 
     public static final String EXTRA_ITEM_ID = "extra_item_id";
+    public static final String EXTRA_BOX_ID = "extra_box_id";
+    public static final String EXTRA_BOX_TITLE = "extra_box_title";
+    public static final String EXTRA_BOX_CATEGORY = "extra_box_category";
+    public static final String EXTRA_BOX_DESC = "extra_box_desc";
+    public static final String EXTRA_BOX_COUNT = "extra_box_count";
+    public static final String EXTRA_BOX_LOC_PATH = "extra_box_loc_path";
 
     private static final int REQUEST_CODE_BT_PERMS = 2001;
 
@@ -83,25 +90,42 @@ public class LabelPrintActivity extends Activity {
         btnPrintLabel = (Button) findViewById(R.id.btnPrintLabel);
         btnClose = (Button) findViewById(R.id.btnClose);
 
-        // Load item
-        long itemId = getIntent().getLongExtra(EXTRA_ITEM_ID, -1);
-        if (itemId <= 0) {
-            Toast.makeText(this, "Invalid inventory item.", Toast.LENGTH_SHORT).show();
-            finish();
-            return;
-        }
+        // Check if printing box label or item label
+        String boxId = getIntent().getStringExtra(EXTRA_BOX_ID);
+        if (boxId != null && !boxId.trim().isEmpty()) {
+            BoxLabelLayoutBuilder.BoxLabelModel boxModel = new BoxLabelLayoutBuilder.BoxLabelModel();
+            boxModel.boxIdentifier = boxId;
+            boxModel.boxTitle = getIntent().getStringExtra(EXTRA_BOX_TITLE);
+            boxModel.category = getIntent().getStringExtra(EXTRA_BOX_CATEGORY);
+            boxModel.description = getIntent().getStringExtra(EXTRA_BOX_DESC);
+            boxModel.itemCount = getIntent().getIntExtra(EXTRA_BOX_COUNT, -1);
+            boxModel.locationPath = getIntent().getStringExtra(EXTRA_BOX_LOC_PATH);
 
-        currentItem = inventoryRepository.getItem(itemId);
-        if (currentItem == null) {
-            Toast.makeText(this, "Item not found.", Toast.LENGTH_SHORT).show();
-            finish();
-            return;
-        }
+            labelBitmap = BoxLabelLayoutBuilder.buildBoxLabelBitmap(this, boxModel);
+            if (labelBitmap != null) {
+                imgLabelPreview.setImageBitmap(labelBitmap);
+            }
+        } else {
+            // Load item
+            long itemId = getIntent().getLongExtra(EXTRA_ITEM_ID, -1);
+            if (itemId <= 0) {
+                Toast.makeText(this, "Invalid item or box parameters.", Toast.LENGTH_SHORT).show();
+                finish();
+                return;
+            }
 
-        // Render label preview
-        labelBitmap = LabelLayoutBuilder.buildLabelBitmap(this, currentItem);
-        if (labelBitmap != null) {
-            imgLabelPreview.setImageBitmap(labelBitmap);
+            currentItem = inventoryRepository.getItem(itemId);
+            if (currentItem == null) {
+                Toast.makeText(this, "Item not found.", Toast.LENGTH_SHORT).show();
+                finish();
+                return;
+            }
+
+            // Render label preview
+            labelBitmap = LabelLayoutBuilder.buildLabelBitmap(this, currentItem);
+            if (labelBitmap != null) {
+                imgLabelPreview.setImageBitmap(labelBitmap);
+            }
         }
 
         setupProtocolSpinner();

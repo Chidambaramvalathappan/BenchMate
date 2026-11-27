@@ -343,12 +343,28 @@ public class InventoryEditActivity extends Activity {
     }
 
     private void setupSpinners() {
-        categoriesList.clear();
-        categoriesList.add("Select Category");
+        java.util.Set<String> uniqueCategories = new java.util.TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+
+        // 1. Categories from master table (inventory_categories)
         List<com.chida.benchmate.model.Category> cats = categoryRepo.getAll();
         for (com.chida.benchmate.model.Category c : cats) {
-            categoriesList.add(c.getName());
+            if (c.getName() != null && !c.getName().trim().isEmpty()) {
+                uniqueCategories.add(c.getName().trim());
+            }
         }
+
+        // 2. Categories in use across existing inventory items
+        List<String> inUseCats = repository.getDistinctCategories();
+        for (String c : inUseCats) {
+            if (c != null && !c.trim().isEmpty()) {
+                uniqueCategories.add(c.trim());
+            }
+        }
+
+        categoriesList.clear();
+        categoriesList.add("Select Category");
+        categoriesList.addAll(uniqueCategories);
+
         categoryAdapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, categoriesList);
         categoryAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinCategory.setAdapter(categoryAdapter);

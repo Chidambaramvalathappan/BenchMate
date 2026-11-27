@@ -1,0 +1,181 @@
+{
+  "importTimestamp": "2026-10-28T09:19:01.764590Z",
+  "status": "SUCCESS",
+  "source": "blue_leaf_orders_inventory.json",
+  "targetDatabase": "benchmate.db (DATABASE_VERSION = 14)",
+  "summary": {
+    "totalItemsInJson": 221,
+    "recordsInserted": 220,
+    "recordsSkippedZeroQuantity": 1,
+    "recordsSkippedDuplicates": 0,
+    "recordsFlaggedForReview": 104
+  },
+  "purchaseSourceLinked": {
+    "id": 1,
+    "name": "Amazon.in"
+  },
+  "first10InsertedRecords": [
+    {
+      "id": 2,
+      "serverId": "AMZ-171-2690899-7125104-B09QSBXK96-1",
+      "asin": "B09QSBXK96",
+      "name": "Redmi Note 11 (Horizon Blue, 4GB RAM, 64GB Storage) | 90Hz FHD+ AMOLED Display | Qualcomm\u00ae SnapdragonTM 680-6nm | 33W Charger Included | Get 2 Months of YouTube Premium Free!",
+      "qty": 1,
+      "itemTotal": 12999.0
+    },
+    {
+      "id": 3,
+      "serverId": "AMZ-171-9847619-0496351-B09S6QKB62-1",
+      "asin": "B09S6QKB62",
+      "name": "TheGiftKart Flip Back Cover Case for Redmi Note 11 / Note 11s | Dual-Color Leather Finish | Inbuilt Stand & Pockets | Wallet Style Flip Back Case Cover for Redmi Note 11 / Note 11s (Blue & Brown)",
+      "qty": 1,
+      "itemTotal": 299.0
+    },
+    {
+      "id": 4,
+      "serverId": "AMZ-405-7021175-9749946-B091MCMGSG-1",
+      "asin": "B091MCMGSG",
+      "name": "TheGiftKart Back Cover for Samsung Galaxy A52 / A52s 5G (TPU, Poly Carbonate | Black)",
+      "qty": 1,
+      "itemTotal": 299.0
+    },
+    {
+      "id": 5,
+      "serverId": "AMZ-405-9172654-4469152-B00YMY3PX4-1",
+      "asin": "B00YMY3PX4",
+      "name": "Knockout Self Defence Pepper Spray for Women Safety",
+      "qty": 1,
+      "itemTotal": 249.0
+    },
+    {
+      "id": 6,
+      "serverId": "AMZ-405-9172654-4469152-B07NWJ9RSQ-1",
+      "asin": "B07NWJ9RSQ",
+      "name": "Nourish Penguin Magnetic Whiteboard with Marker - 6x5 Inches",
+      "qty": 1,
+      "itemTotal": 299.0
+    },
+    {
+      "id": 7,
+      "serverId": "AMZ-405-9304215-7403533-B099NXH2C1-1",
+      "asin": "B099NXH2C1",
+      "name": "JPACC [ Premium HD ] MATTE Tempered Glass Screen Protector For Samsung Galaxy A53 5G / A52S 5G / A52 Full Coverage [ SUPER SMOOTH ] 9H Edge To Edge Front Temper Glass Guard With INSTALLATION KIT ( MATTE )",
+      "qty": 1,
+      "itemTotal": 297.0
+    },
+    {
+      "id": 8,
+      "serverId": "AMZ-402-3103681-5693907-B08D5XK13T-1",
+      "asin": "B08D5XK13T",
+      "name": "Ant Esports GP300 Pro V2 Wireless Gaming Controller, Compatible for PC & Laptop (Windows 10/8 /7 XP, Steam) / PS3",
+      "qty": 1,
+      "itemTotal": 999.0
+    },
+    {
+      "id": 9,
+      "serverId": "AMZ-402-9251207-2381155-B082XDM478-1",
+      "asin": "B082XDM478",
+      "name": "Aptechdeals IPA Iso-Propyl Alcohol 99.9% [(CH3)2-CH-OH] CAS: 67-63-0, 250ml",
+      "qty": 1,
+      "itemTotal": 149.0
+    },
+    {
+      "id": 10,
+      "serverId": "AMZ-402-9251207-2381155-B0BDYVC5TD-1",
+      "asin": "B0BDYVC5TD",
+      "name": "SanDisk Ultra\u00ae microSDXCTM UHS-I Card, 128GB, 140MB/s R, 10 Y Warranty, for Smartphones",
+      "qty": 1,
+      "itemTotal": 989.0
+    },
+    {
+      "id": 11,
+      "serverId": "AMZ-171-9961737-9241910-B07KCGPRMQ-1",
+      "asin": "B07KCGPRMQ",
+      "name": "Kingston Q500 240GB SATA3 2.5 SSD (SQ500S37/240G)",
+      "qty": 1,
+      "itemTotal": 1699.0
+    }
+  ],
+  "last10InsertedRecords": [
+    {
+      "id": 212,
+      "serverId": "AMZ-406-8583043-7981144-B0CJRF8P9X-1",
+      "asin": "B0CJRF8P9X",
+      "name": "TOPLOT Women's Front Open Floral Printed Shrug Top Regular Fit (Shrug-5148-Apricot-L)",
+      "qty": 1,
+      "itemTotal": 400.5
+    },
+    {
+      "id": 213,
+      "serverId": "AMZ-406-1582613-9161106-B0FND4NWVL-1",
+      "asin": "B0FND4NWVL",
+      "name": "Philips OneBlade Intimate #1 Gynaec Recommended*|2-in-1 Trimmer for Woman|3X Safer Patented Tech|Bikini, Underarm, Private Part, Body trimmer |No post shave irritation, Painless, Waterproof|QP1924/20",
+      "qty": 1,
+      "itemTotal": 1924.0
+    },
+    {
+      "id": 214,
+      "serverId": "AMZ-406-0476645-6661110-B014URMS0S-1",
+      "asin": "B014URMS0S",
+      "name": "Urban Platter Brazil Nuts, 250g (Rich in Selenium | Superfood | Have 1 Daily | Product of Peru)",
+      "qty": 1,
+      "itemTotal": 832.5
+    },
+    {
+      "id": 215,
+      "serverId": "AMZ-406-0476645-6661110-B01LZSWXWI-1",
+      "asin": "B01LZSWXWI",
+      "name": "Roff Cera Clean All Purpose Tile, Floor & Wall Cleaner 1 liter Pack of 1, Advance, Bedroom & Bathroom Floors, Removes Grease, Dirt & Tough Stains",
+      "qty": 1,
+      "itemTotal": 166.5
+    },
+    {
+      "id": 216,
+      "serverId": "AMZ-406-0476645-6661110-B081QG2SL1-1",
+      "asin": "B081QG2SL1",
+      "name": "Gala No Dust Broom XL (Modular) - India's No. 1 Broom | 100 cm Long Handle for Floor, Corners & Cobwebs | Washable & Long-Lasting | Detachable Handle | Traps Fine Dust & Hair | No Back Strain",
+      "qty": 1,
+      "itemTotal": 179.25
+    },
+    {
+      "id": 217,
+      "serverId": "AMZ-406-0476645-6661110-B0CNK1PJNP-1",
+      "asin": "B0CNK1PJNP",
+      "name": "NUTTY ORGANICS Macadamia Nuts - 250 GM | (Grade A ++ Nuts, Premium Jumbo Size)",
+      "qty": 1,
+      "itemTotal": 886.25
+    },
+    {
+      "id": 218,
+      "serverId": "AMZ-406-0476645-6661110-B0FS1VB862-1",
+      "asin": "B0FS1VB862",
+      "name": "ShineXPro Microfiber Cleaning Cloth Roll, 20Pcs, 4000 Times Washable - 10X Cheaper Than Paper Kitchen Towel Roll - Ultra Absorbent Lint Free Microfiber Cleaning Cloth for Kitchen - Tearable",
+      "qty": 1,
+      "itemTotal": 275.88
+    },
+    {
+      "id": 219,
+      "serverId": "AMZ-406-0853317-9965143-B01LEMUGFG-1",
+      "asin": "B01LEMUGFG",
+      "name": "True Elements Wholegrain Premium Quinoa 1kg - High Fibre Supergrain | Ideal for Salads, Bowls & Healthy Recipes",
+      "qty": 1,
+      "itemTotal": 235.0
+    },
+    {
+      "id": 220,
+      "serverId": "AMZ-406-1474965-1763565-B0FMDT8LJH-1",
+      "asin": "B0FMDT8LJH",
+      "name": "Beco Max | Kitchen Cleaner | Instantly removes Tough Greases, stains and leaves no residue | Cleans in 60 seconds | Maximum cleaning power | Suitable for Counter Tops, Stoves, and Chimneys",
+      "qty": 1,
+      "itemTotal": 159.2
+    },
+    {
+      "id": 221,
+      "serverId": "AMZ-406-4210417-1388334-B0B821KVL6-1",
+      "asin": "B0B821KVL6",
+      "name": "NATURE YARD Blueberry Dried Without Sugar -400 Gram - Seedless Whole Organic Blueberries | No Added Refined Sugar - Rich in Antioxidants Healthy Snack",
+      "qty": 1,
+      "itemTotal": 819.15
+    }
+  ]
+}

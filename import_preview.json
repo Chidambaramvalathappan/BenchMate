@@ -1,0 +1,336 @@
+{
+  "summary": {
+    "totalItemsInInventoryJson": 221,
+    "totalOrdersInHistoryJson": 201,
+    "recordsToAdd": 220,
+    "existingRecordsMatched": 0,
+    "duplicatesToSkip": 0,
+    "zeroQuantityExcluded": 1,
+    "recordsRequiringManualReview": 104,
+    "historyCancelledExcluded": 13,
+    "historyReturnedExcluded": 4,
+    "historyOutOfPeriodExcluded": 55
+  },
+  "recordsToAddSample": [
+    {
+      "importRecordId": "AMZ-171-2690899-7125104-B09QSBXK96-1",
+      "productName": "Redmi Note 11 (Horizon Blue, 4GB RAM, 64GB Storage) | 90Hz FHD+ AMOLED Display | Qualcomm\u00ae SnapdragonTM 680-6nm | 33W Charger Included | Get 2 Months of YouTube Premium Free!",
+      "category": "Electronics",
+      "quantity": 1,
+      "unitPrice": 11016.1,
+      "itemTotal": 12999.0,
+      "asin": "B09QSBXK96",
+      "orderId": "171-2690899-7125104",
+      "needsReview": true
+    },
+    {
+      "importRecordId": "AMZ-171-9847619-0496351-B09S6QKB62-1",
+      "productName": "TheGiftKart Flip Back Cover Case for Redmi Note 11 / Note 11s | Dual-Color Leather Finish | Inbuilt Stand & Pockets | Wallet Style Flip Back Case Cover for Redmi Note 11 / Note 11s (Blue & Brown)",
+      "category": "Electronics",
+      "quantity": 1,
+      "unitPrice": 253.39,
+      "itemTotal": 299.0,
+      "asin": "B09S6QKB62",
+      "orderId": "171-9847619-0496351",
+      "needsReview": false
+    },
+    {
+      "importRecordId": "AMZ-405-7021175-9749946-B091MCMGSG-1",
+      "productName": "TheGiftKart Back Cover for Samsung Galaxy A52 / A52s 5G (TPU, Poly Carbonate | Black)",
+      "category": "Unclassified",
+      "quantity": 1,
+      "unitPrice": 253.39,
+      "itemTotal": 299.0,
+      "asin": "B091MCMGSG",
+      "orderId": "405-7021175-9749946",
+      "needsReview": true
+    },
+    {
+      "importRecordId": "AMZ-405-9172654-4469152-B00YMY3PX4-1",
+      "productName": "Knockout Self Defence Pepper Spray for Women Safety",
+      "category": "Tools",
+      "quantity": 1,
+      "unitPrice": 219.49,
+      "itemTotal": 249.0,
+      "asin": "B00YMY3PX4",
+      "orderId": "405-9172654-4469152",
+      "needsReview": false
+    },
+    {
+      "importRecordId": "AMZ-405-9172654-4469152-B07NWJ9RSQ-1",
+      "productName": "Nourish Penguin Magnetic Whiteboard with Marker - 6x5 Inches",
+      "category": "Unclassified",
+      "quantity": 1,
+      "unitPrice": 253.39,
+      "itemTotal": 299.0,
+      "asin": "B07NWJ9RSQ",
+      "orderId": "405-9172654-4469152",
+      "needsReview": true
+    },
+    {
+      "importRecordId": "AMZ-405-9304215-7403533-B099NXH2C1-1",
+      "productName": "JPACC [ Premium HD ] MATTE Tempered Glass Screen Protector For Samsung Galaxy A53 5G / A52S 5G / A52 Full Coverage [ SUPER SMOOTH ] 9H Edge To Edge Front Temper Glass Guard With INSTALLATION KIT ( MATTE )",
+      "category": "Unclassified",
+      "quantity": 1,
+      "unitPrice": 336.44,
+      "itemTotal": 297.0,
+      "asin": "B099NXH2C1",
+      "orderId": "405-9304215-7403533",
+      "needsReview": true
+    },
+    {
+      "importRecordId": "AMZ-402-3103681-5693907-B08D5XK13T-1",
+      "productName": "Ant Esports GP300 Pro V2 Wireless Gaming Controller, Compatible for PC & Laptop (Windows 10/8 /7 XP, Steam) / PS3",
+      "category": "Unclassified",
+      "quantity": 1,
+      "unitPrice": 846.61,
+      "itemTotal": 999.0,
+      "asin": "B08D5XK13T",
+      "orderId": "402-3103681-5693907",
+      "needsReview": true
+    },
+    {
+      "importRecordId": "AMZ-402-9251207-2381155-B082XDM478-1",
+      "productName": "Aptechdeals IPA Iso-Propyl Alcohol 99.9% [(CH3)2-CH-OH] CAS: 67-63-0, 250ml",
+      "category": "Other",
+      "quantity": 1,
+      "unitPrice": 126.28,
+      "itemTotal": 149.0,
+      "asin": "B082XDM478",
+      "orderId": "402-9251207-2381155",
+      "needsReview": false
+    },
+    {
+      "importRecordId": "AMZ-402-9251207-2381155-B0BDYVC5TD-1",
+      "productName": "SanDisk Ultra\u00ae microSDXCTM UHS-I Card, 128GB, 140MB/s R, 10 Y Warranty, for Smartphones",
+      "category": "Electronics",
+      "quantity": 1,
+      "unitPrice": 838.14,
+      "itemTotal": 989.0,
+      "asin": "B0BDYVC5TD",
+      "orderId": "402-9251207-2381155",
+      "needsReview": false
+    },
+    {
+      "importRecordId": "AMZ-171-9961737-9241910-B07KCGPRMQ-1",
+      "productName": "Kingston Q500 240GB SATA3 2.5 SSD (SQ500S37/240G)",
+      "category": "Storage",
+      "quantity": 1,
+      "unitPrice": 1482.2,
+      "itemTotal": 1699.0,
+      "asin": "B07KCGPRMQ",
+      "orderId": "171-9961737-9241910",
+      "needsReview": false
+    }
+  ],
+  "zeroQuantityExcluded": [
+    {
+      "importRecordId": "AMZ-404-5020677-3633139-B0D1FZQLYD-1",
+      "productName": "AMBRANE USB Type C Female to USB Male OTG Adapter with 5 Gbps High-Speed Data Transfer, Compatible with Laptops, Tablets, Smartphone, Chargers and More Devices (AOTG-A1, Grey)",
+      "quantity": 0,
+      "reason": "quantityPurchased <= 0 (unfulfilled or cancelled)"
+    }
+  ],
+  "duplicatesToSkip": [],
+  "existingRecordsMatched": [],
+  "sampleRecordsRequiringReview": [
+    {
+      "importRecordId": "AMZ-171-2690899-7125104-B09QSBXK96-1",
+      "productName": "Redmi Note 11 (Horizon Blue, 4GB RAM, 64GB Storage) | 90Hz FHD+ AMOLED Display | Qualcomm\u00ae SnapdragonTM 680-6nm | 33W Charger Included | Get 2 Months of YouTube Premium Free!",
+      "category": "Electronics",
+      "returnStatus": "RETURN_REQUESTED_NO_REFUND_RECORDED",
+      "orderStatus": "CLOSED",
+      "notes": "Return status RETURN_REQUESTED_NO_REFUND_RECORDED; Historical purchase; verify ownership and current condition"
+    },
+    {
+      "importRecordId": "AMZ-405-7021175-9749946-B091MCMGSG-1",
+      "productName": "TheGiftKart Back Cover for Samsung Galaxy A52 / A52s 5G (TPU, Poly Carbonate | Black)",
+      "category": "Unclassified",
+      "returnStatus": "NONE",
+      "orderStatus": "CLOSED",
+      "notes": "Category could not be determined from title or department; Historical purchase; verify ownership and current condition"
+    },
+    {
+      "importRecordId": "AMZ-405-9172654-4469152-B07NWJ9RSQ-1",
+      "productName": "Nourish Penguin Magnetic Whiteboard with Marker - 6x5 Inches",
+      "category": "Unclassified",
+      "returnStatus": "NONE",
+      "orderStatus": "CLOSED",
+      "notes": "Category could not be determined from title or department; Historical purchase; verify ownership and current condition"
+    },
+    {
+      "importRecordId": "AMZ-405-9304215-7403533-B099NXH2C1-1",
+      "productName": "JPACC [ Premium HD ] MATTE Tempered Glass Screen Protector For Samsung Galaxy A53 5G / A52S 5G / A52 Full Coverage [ SUPER SMOOTH ] 9H Edge To Edge Front Temper Glass Guard With INSTALLATION KIT ( MATTE )",
+      "category": "Unclassified",
+      "returnStatus": "NONE",
+      "orderStatus": "CLOSED",
+      "notes": "Category could not be determined from title or department; Historical purchase; verify ownership and current condition"
+    },
+    {
+      "importRecordId": "AMZ-402-3103681-5693907-B08D5XK13T-1",
+      "productName": "Ant Esports GP300 Pro V2 Wireless Gaming Controller, Compatible for PC & Laptop (Windows 10/8 /7 XP, Steam) / PS3",
+      "category": "Unclassified",
+      "returnStatus": "NONE",
+      "orderStatus": "CLOSED",
+      "notes": "Category could not be determined from title or department; Historical purchase; verify ownership and current condition"
+    },
+    {
+      "importRecordId": "AMZ-402-9280642-5037128-B09N3ZNHTY-1",
+      "productName": "boAt Airdopes 141 Bluetooth Truly Wireless in Ear Earbuds with mic, 42H Playtime, Beast Mode(Low Latency Upto 80ms) for Gaming, ENx Tech, ASAP Charge, IWP, IPX4 Water Resistance (Bold Black)",
+      "category": "Electronics",
+      "returnStatus": "RETURN_REQUESTED_NO_REFUND_RECORDED",
+      "orderStatus": "CLOSED",
+      "notes": "Return status RETURN_REQUESTED_NO_REFUND_RECORDED; Historical purchase; verify ownership and current condition"
+    },
+    {
+      "importRecordId": "AMZ-408-6442266-9002760-B00ICIIXRE-1",
+      "productName": "Black + Decker KX1800 1800 W Dual Temperature 2 Speed Heat Gun | Corded Electric | (Orange and Black)",
+      "category": "Home and Office",
+      "returnStatus": "UNKNOWN",
+      "orderStatus": "CLOSED",
+      "notes": "Return status UNKNOWN; Return/refund records for this order could not be matched to this line; manual check needed; Historical purchase; verify ownership and current condition"
+    },
+    {
+      "importRecordId": "AMZ-408-6442266-9002760-B0B936SLST-1",
+      "productName": "ORICO 2.5 inch External Hard Drive Enclosure USB 3.0 to SATA III for 7mm and 9.5mm SATA HDD SSD Tool Free [UASP Supported] Black (25PW1-U3)",
+      "category": "Storage",
+      "returnStatus": "UNKNOWN",
+      "orderStatus": "CLOSED",
+      "notes": "Return status UNKNOWN; Return/refund records for this order could not be matched to this line; manual check needed; Historical purchase; verify ownership and current condition"
+    },
+    {
+      "importRecordId": "AMZ-404-1957145-0168369-B09WXQWXHR-1",
+      "productName": "JGD PRODUCTS Premium Transparent Soft Silicon Back Cover for Samsung Galaxy F23 5G (2022) [Transparent] Crystal Clear",
+      "category": "Unclassified",
+      "returnStatus": "NONE",
+      "orderStatus": "CLOSED",
+      "notes": "Category could not be determined from title or department; Historical purchase; verify ownership and current condition"
+    },
+    {
+      "importRecordId": "AMZ-404-8102850-4557920-B08XXRBB3J-1",
+      "productName": "Amazon Brand - Solimo Silicone, Thermoplastic Polyurethane Anti Dust Plug Mobile Cover Soft & Flexible Back Cover for Samsung Galaxy A31, Clear",
+      "category": "Unclassified",
+      "returnStatus": "UNKNOWN",
+      "orderStatus": "CLOSED",
+      "notes": "Return status UNKNOWN; Return/refund records for this order could not be matched to this line; manual check needed; Category could not be determined from title or department; Historical purchase; verify ownership and current condition"
+    }
+  ],
+  "sampleCancelledExcluded": [
+    {
+      "sourceOrderId": "171-6481526-1436318",
+      "orderDate": "2022-03-13",
+      "productName": "Fujifilm Instax Mini 11 Instant Camera (Blush Pink) Gift Box",
+      "asin": "B08TS993BC",
+      "itemTotal": 0.0,
+      "exclusionReason": "cancelled_before_fulfilment"
+    },
+    {
+      "sourceOrderId": "171-1461383-7826745",
+      "orderDate": "2022-11-10",
+      "productName": "TheGiftKart Flip Back Cover Case for Redmi Note 11 / Note 11s | Dual-Color Leather Finish | Inbuilt Stand & Pockets | Wallet Style Flip Back Case Cover for Redmi Note 11 / Note 11s (Blue & Brown)",
+      "asin": "B09S6QKB62",
+      "itemTotal": 0.0,
+      "exclusionReason": "cancelled_before_fulfilment"
+    },
+    {
+      "sourceOrderId": "408-9172610-5945110",
+      "orderDate": "2023-04-21",
+      "productName": "Eureka Forbes Multi Clean Vacuum Cleaner",
+      "asin": "B07XLXGC2K",
+      "itemTotal": 0.0,
+      "exclusionReason": "cancelled_before_fulfilment"
+    },
+    {
+      "sourceOrderId": "402-4622177-6879525",
+      "orderDate": "2023-05-20",
+      "productName": "A rtistque Liquid Silicone Flexible with Camera Protection Soft Back Cover Case for Samsung Galaxy A52 / A52S 5G - Purple",
+      "asin": "B0B7M6VRMT",
+      "itemTotal": 0.0,
+      "exclusionReason": "cancelled_before_fulfilment"
+    },
+    {
+      "sourceOrderId": "403-6565276-1917921",
+      "orderDate": "2023-09-19",
+      "productName": "TP-Link Next-Gen Wi-Fi 6 AX3000 Mbps Gigabit Dual Band Smart Wireless Router, OneMesh Supported, Dual-Core CPU,HomeShield, Ideal for Gaming Xbox/PS4/Steam, Plug and Play (Archer AX53), Black",
+      "asin": "B09NC4SSSQ",
+      "itemTotal": 0.0,
+      "exclusionReason": "cancelled_before_fulfilment"
+    }
+  ],
+  "sampleReturnedExcluded": [
+    {
+      "sourceOrderId": "407-9485075-9569111",
+      "orderDate": "2022-04-04",
+      "productName": "STAR WORK Wooden Steel 5 Sections Adjustable Industrial Storage Rack and Shelves (Chrome , Height 5.3 ft. , Length 2.8 ft. , Dimension 1.4ft )",
+      "asin": "B08CGLZ851",
+      "itemTotal": 4293.0,
+      "exclusionReason": "fully_returned_and_refunded"
+    },
+    {
+      "sourceOrderId": "404-0693336-2566751",
+      "orderDate": "2023-03-22",
+      "productName": "Amazon Brand - Solimo Back Cover for Xiaomi Redmi Note 7 / Redmi Note 7 Pro/Redmi Note 7S (Silicone | Transparent)",
+      "asin": "B08QNMFCLM",
+      "itemTotal": 139.0,
+      "exclusionReason": "fully_returned_and_refunded"
+    },
+    {
+      "sourceOrderId": "405-9945179-5160344",
+      "orderDate": "2024-01-19",
+      "productName": "Zoook Clicker WiFi Smart Home Universal Remote with Amazon Alexa | Remote for Air Conditioner | TV | DTH |Home Theatre (Black)",
+      "asin": "B0847KMDJ4",
+      "itemTotal": 799.0,
+      "exclusionReason": "fully_returned_and_refunded"
+    },
+    {
+      "sourceOrderId": "404-4167500-0545120",
+      "orderDate": "2025-07-26",
+      "productName": "Sounce Micro to USB OTG Adapter for Fire TV Stick 4K, Keyboard, U Disk, Ethernet Adapter, Mouse USB OTG Adapter for Android Phone Tablet and More Host Devices",
+      "asin": "B0CZ457RD1",
+      "itemTotal": 349.0,
+      "exclusionReason": "fully_returned_and_refunded"
+    }
+  ],
+  "sampleOutOfPeriodExcluded": [
+    {
+      "sourceOrderId": "171-3000787-6689137",
+      "orderDate": "2022-03-13",
+      "productName": "Fujifilm Instax Mini 11 Instant Camera (Lilac Purple) Gift Box",
+      "asin": "B08TS97385",
+      "itemTotal": 6199.0,
+      "exclusionReason": "outside_requested_period"
+    },
+    {
+      "sourceOrderId": "403-0562052-5701936",
+      "orderDate": "2022-03-19",
+      "productName": "Beddify 100% Cotton Set of 9 Reusable Fridge Storage Bags for Vegetables and Fruits Multipurpose Eco Friendly Bags (3 Large, 3 Medium & 3 Small Size Bags)",
+      "asin": "B08W25PPDH",
+      "itemTotal": 299.0,
+      "exclusionReason": "outside_requested_period"
+    },
+    {
+      "sourceOrderId": "171-1745392-1230759",
+      "orderDate": "2022-03-24",
+      "productName": "Pidilite T16 Roff Cera Clean Professional Tile, Floor & Ceramic Cleaner, Multi-surface Floor and Tile Cleaner, Removes Stubborn Stains,1 litre",
+      "asin": "B01LZSWXWI",
+      "itemTotal": 165.0,
+      "exclusionReason": "outside_requested_period"
+    },
+    {
+      "sourceOrderId": "171-1745392-1230759",
+      "orderDate": "2022-03-24",
+      "productName": "TATA AGRICO COMBINATION PLIER (8 Inch/ 200 mm)",
+      "asin": "B07MKCK8HS",
+      "itemTotal": 319.0,
+      "exclusionReason": "outside_requested_period"
+    },
+    {
+      "sourceOrderId": "171-1980971-9561127",
+      "orderDate": "2022-03-24",
+      "productName": "TAPARIA Screw Driver Set with Bulb - 840 (Neon, Silver and Green)",
+      "asin": "B00JLJ9IDQ",
+      "itemTotal": 302.0,
+      "exclusionReason": "outside_requested_period"
+    }
+  ]
+}

@@ -54,13 +54,8 @@ public class MainActivity extends Activity {
             btnScanItem.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View view) {
-                    try {
-                        Intent intent = new Intent("com.google.zxing.client.android.SCAN");
-                        intent.putExtra("SCAN_MODE", "PRODUCT_MODE");
-                        startActivityForResult(intent, REQUEST_CODE_SCAN);
-                    } catch (ActivityNotFoundException e) {
-                        showManualBarcodeDialog();
-                    }
+                    Intent intent = new Intent(MainActivity.this, ScanAuditActivity.class);
+                    startActivity(intent);
                 }
             });
         }

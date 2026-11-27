@@ -49,6 +49,29 @@ public class InventoryRepository {
         return items;
     }
 
+    public List<String> getDistinctCategories() {
+        List<String> list = new ArrayList<>();
+        SQLiteDatabase db = null;
+        Cursor cursor = null;
+        try {
+            db = dbHelper.getReadableDatabase();
+            cursor = db.query(true, "inventory", new String[]{"category"}, "category IS NOT NULL AND TRIM(category) != ''", null, null, null, "category COLLATE NOCASE ASC", null);
+            if (cursor != null) {
+                while (cursor.moveToNext()) {
+                    String cat = cursor.getString(0);
+                    if (cat != null && !cat.trim().isEmpty()) {
+                        list.add(cat.trim());
+                    }
+                }
+            }
+        } catch (Exception e) {
+            Log.e("InventoryRepository", "Error getting distinct categories", e);
+        } finally {
+            if (cursor != null) cursor.close();
+        }
+        return list;
+    }
+
     public InventoryItem getItem(long id) {
         SQLiteDatabase db = null;
         Cursor cursor = null;
@@ -87,9 +110,13 @@ public class InventoryRepository {
             }
             if (unitId != null) {
                 values.put("unitId", unitId);
-            values.put("locationId", locationId);
             } else {
                 values.putNull("unitId");
+            }
+            if (locationId != null) {
+                values.put("locationId", locationId);
+            } else {
+                values.putNull("locationId");
             }
             if (purchaseUrl != null) values.put("purchaseUrl", purchaseUrl); else values.putNull("purchaseUrl");
             values.put("moq", moq);
@@ -134,9 +161,13 @@ public class InventoryRepository {
             }
             if (unitId != null) {
                 values.put("unitId", unitId);
-            values.put("locationId", locationId);
             } else {
                 values.putNull("unitId");
+            }
+            if (locationId != null) {
+                values.put("locationId", locationId);
+            } else {
+                values.putNull("locationId");
             }
             if (purchaseUrl != null) values.put("purchaseUrl", purchaseUrl); else values.putNull("purchaseUrl");
             values.put("moq", moq);

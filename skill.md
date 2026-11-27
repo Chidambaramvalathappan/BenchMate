@@ -264,3 +264,113 @@ $adb = "F:\Android\SDK\platform-tools\adb.exe"
 - Implemented sequential single-label batch execution with inter-label pacing in `LabelPrintActivity.java`, ensuring each label's complete buffer and gap feed cycle concludes cleanly without RFCOMM buffer overruns or printer timeouts regardless of copy count (1, 2, 3, 5+).
 - Updated `LabelPrintingUnitTest.java` byte assertions to cover the full protocol frame (all 9 unit tests passing 100%).
 - Successfully compiled debug APK and deployed to both Samsung Galaxy S23 (`RFCW31M1H0Y`) and Galaxy S4 Mini (`08ebe4e5`).
+
+### [2026-10-28] Phase 2G-19 — Barcode / QR Scanner & Stock Audit Cookbook
+- **Optical Decoding Architecture:**
+  - Uses native `android.hardware.Camera` SurfaceView in `CameraPreview.java` with continuous preview callback.
+  - Passes frame byte buffers to `PlanarYUVLuminanceSource` and `MultiFormatReader` with `HybridBinarizer`.
+  - Supports 2D QR Codes as well as 1D barcodes (Code 128, Code 39, EAN-13, EAN-8, UPC-A, UPC-E).
+- **Identifier Matching Rules:**
+  - Resolved through `BarcodeLookupHelper.findMatchingItems()`:
+    1. `serverId` (exact match)
+    2. `barcode` (exact match)
+    3. `qrCode` (exact match)
+    4. `BM-{id}` fallback (extracts local SQLite integer ID)
+- **Stock Audit Workflow:**
+  - Scanned item is displayed immediately on `ScanAuditActivity`.
+  - Current recorded stock and unit are shown.
+  - Counted quantity can be entered manually or stepped via +/- buttons.
+  - Variance is calculated in real time: `Difference = Counted - Current`.
+  - Tapping "Apply Count" shows a confirmation dialog with explicit delta.
+  - Persistence uses `InventoryRepository.adjustStock()` which writes a `StockHistory` entry.
+  - "Scan Next Item" resets scanner state and enables the next scan without exiting.
+- **Testing & Troubleshooting:**
+  - Run host unit tests: `.\gradlew.bat testDebugUnitTest` (Includes `BarcodeLookupUnitTest` and `LabelPrintingUnitTest`).
+  - For camera permission issues on Android 6+, `PermissionHelper.hasCameraPermission()` prompts for runtime permission.
+  - Fallback: "Manual" button allows typing identifiers directly if camera hardware is unavailable.
+
+### [2026-10-28] Phase 2G-20 — Physical Device Testing & ADB Authorization Guide
+- **Physical Device Target:** Samsung Galaxy M30 (`SM-M305F`, Android 10 / API 29, serial `3200ecaa4e53761f`) and Samsung Galaxy S23 (`SM-S911B`, Android 16 / API 36, serial `RFCW31M1H0Y`).
+- **Verified Steps on Device:**
+  - Installed `app-debug.apk` cleanly via ADB on both M30 and S23.
+  - Granted `android.permission.CAMERA`, `BLUETOOTH_CONNECT`, and `BLUETOOTH_SCAN`.
+  - Validated native optical camera stream on S23 (`ConfigureStreams: cameraId=0, Unihal is bypass mode`).
+  - Confirmed physical Bluetooth bonding on S23 with `SEZNIK-TEJ_2330` (`SPP` profile active).
+  - Validated manual entry fallback and SQLite database integrity (`DATABASE_VERSION = 14`).
+  - Added test item `BM-1002` ("Resistor 10K 0805", Qty: 100 pcs).
+- **Physical Acceptance Workflow & User-Verified Results:**
+  - Device: Samsung Galaxy S23 (`SM-S911B`, Android 16 / API 36).
+  - Bluetooth Printing: **USER-VERIFIED PASS** (Printed 50 mm × 25 mm label on paired `SEZNIK-TEJ_2330`).
+  - Optical QR Code Scanning: **USER-VERIFIED PASS** (Viewfinder scanned printed QR and resolved inventory item).
+  - Stock-Audit Workflow: **USER-VERIFIED PASS** (Counted quantity input and audit confirmation flow).
+  - Scope Note: Multi-copy print batches, full 1D barcode format matrix, and deeper SQLite stock history log audits remain to be exercised in automated integration or extended field use.
+
+
+### [2026-10-28] Phase 2G-21 — Inventory Completeness Audit & Storage Box Label Cookbook
+- **Inventory Completeness Audit Results:**
+  - Audited full inventory subsystem; status matrix recorded in `docs/PHASE_2G21_INVENTORY_AUDIT.md`.
+  - Item Management, Stock Tracking, Projects/BOM, Purchasing, Dashboard, and Offline sync queue are complete.
+  - Storage Box identification was identified as the primary operational requirement prior to building physical racks and cupboards.
+  - Fixed `locationId` assignment consistency in `InventoryRepository.java`.
+- **Compact Storage Box Label Architecture:**
+  - Created `BoxLabelLayoutBuilder.java` specifically targeting 50 mm x 25 mm thermal labels (384 x 152 dots active canvas at 203 DPI).
+  - High-visibility Box Identifier header (e.g. `BOX-001`, `BIN-12`).
+  - Container title / name with width-bounded truncation.
+  - Category, item count banner, and secondary description.
+  - Crisp 108 x 108 dot QR code encoding the Box Identifier with quiet zone margins.
+  - Bottom horizontal divider with hierarchical location path (e.g. `Loc: Workshop > Shelf 1`).
+  - Strict 0-dot bleed guarantees no text or image content spills across the 2 mm inter-label die-cut gap.
+- **Workflow & UI Integration:**
+  - `LabelPrintActivity.java` accepts box extras (`EXTRA_BOX_ID`, `EXTRA_BOX_TITLE`, `EXTRA_BOX_CATEGORY`, `EXTRA_BOX_LOC_PATH`).
+  - `LocationHierarchyActivity.java` includes a dedicated **Print Box Label** action button allowing users to generate physical container labels directly from the location tree.
+- **Verification Cookbook:**
+  - Run full test suite: `.\gradlew.bat testDebugUnitTest` (Includes `BoxLabelPrintingUnitTest`, `BarcodeLookupUnitTest`, `LabelPrintingUnitTest`).
+  - Compile debug APK: `.\gradlew.bat assembleDebug`.
+
+### [2026-10-28] Phase 2G-22 — Amazon Historical Inventory Import & Device Deployment Cookbook
+- **Address Filter Criteria:** Shipped to `Chidambaram Valathappan, 3b, 3rd Floor, Blue Leaf Avenue, Kalyanasundharam Street, Molagoundanpalayam, ERODE 638002, India`.
+- **Validation & Mapping Artifacts:**
+  - `amazon_inventory_validation_report.json`: Validation statistics, discrepancy analysis, refund exclusions, and address audit.
+  - `benchmate_amazon_field_mapping.md`: Field-by-field mapping to `inventory`, `purchase_sources`, and `purchase_orders`.
+  - `benchmate_amazon_import_report.json`: Database import metrics and inserted records log.
+- **Database Import Workflow:**
+  - Atomic transaction: inserts `"Amazon.in"` into `purchase_sources` (if not present), inserts 220 items with `serverId = importRecordId`, `barcode = asin`, `quantity = quantityPurchased`, and detailed forensic notes.
+  - Idempotency verified: re-running import detects existing `serverId` and skips 100% of duplicates without schema corruption.
+- **Physical Device Deployment Commands:**
+  - **Samsung Galaxy S23 (`RFCW31M1H0Y`):**
+    ```powershell
+    adb -s RFCW31M1H0Y push deploy_payload/benchmate.db /data/local/tmp/benchmate.db
+    adb -s RFCW31M1H0Y shell "chmod 777 /data/local/tmp/benchmate.db"
+    adb -s RFCW31M1H0Y shell "run-as com.chida.benchmate cp /data/local/tmp/benchmate.db databases/benchmate.db"
+    adb -s RFCW31M1H0Y shell "am force-stop com.chida.benchmate"
+    adb -s RFCW31M1H0Y shell "am start -n com.chida.benchmate/.activity.MainActivity"
+    ```
+  - **Samsung Galaxy S4 Mini (`08ebe4e5`):**
+    ```powershell
+    .\deploy_to_s4mini.ps1
+    ```
+
+### [2026-10-28] Phase 2G-23 — Inventory Edit Category Dropdown Population
+- **Problem:** `InventoryEditActivity` only read from `inventory_categories` table (which can be empty if categories were populated organically via imports/items) and only appended the current item's single category.
+- **Fix:** Added `InventoryRepository.getDistinctCategories()` querying `SELECT DISTINCT category FROM inventory WHERE category IS NOT NULL AND TRIM(category) != '' ORDER BY category COLLATE NOCASE ASC`.
+- Combined with `CategoryRepository.getAll()` into a sorted `TreeSet(String.CASE_INSENSITIVE_ORDER)`.
+- Dropdown now shows `"Select Category"` followed by all distinct sorted categories matching the list filter behavior in `InventoryActivity`.
+
+### Asana Task Synchronization Playbook
+
+- **Dedicated Board GID:** `1220077989069241`
+- **Board URL:** https://app.asana.com/1/1200830185862869/project/1220077989069241/list/1220078192977637
+- **Task Search & Duplication Check:** Run `POST /v1/asana/get-project-tasks` with `projectGid: "1220077989069241"` before creating tasks.
+- **Task Creation:** Call `POST /tasks` with `data: {"projects": ["1220077989069241"], "name": "<Title>", "notes": "<Technical Details & Acceptance Criteria>"}`.
+- **Task State Transitions:** Keep task state updated through `Inbox` -> `Next` -> `In Progress` -> `Waiting` -> `Completed`.
+- **Local Reference Logging:** Record all active tasks in `ASANA_TASKS.md` immediately upon creation.
+
+## Central Platform Links
+- **Notion Master Page:** https://app.notion.com/p/DIY-Home-Projects-4078643627db800890a8e03ff8e66348
+- **Dedicated Project Notion Page:** https://app.notion.com/p/1-BenchMate-40a8643627db80d7b7e1d748f7a5dbca?source=copy_link
+- **Dedicated Asana Board:** https://app.asana.com/1/1200830185862869/project/1220077989069241/list/1220078192977637
+- **Asana Notes:** https://app.asana.com/1/1200830185862869/project/1220077989069241/note/1220078192977643
+- **Asana Files:** https://app.asana.com/1/1200830185862869/project/1220077989069241/files/1220078192985013
+- **GitHub Repository:** https://github.com/Chidambaramvalathappan/BenchMate.git
+- **OneDrive Technical Documentation:** https://1drv.ms/w/c/e35b2247afc5684f/IQATInOA8kAQRqnHxgpzpF2xAUNu-TyX0YR-MQDEHvT81xo?e=0j3AoA
+- **Google Drive Storage:** https://drive.google.com/drive/folders/1T0W9qO_hZ9YF3aC2_ZfLp9nN8m4_kX1_

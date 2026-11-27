@@ -19,6 +19,9 @@
     <uses-permission android:name="android.permission.TRANSMIT_IR" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
 
     <application
         android:label="BenchMate"
@@ -77,6 +80,7 @@
         <activity android:name=".activity.UnitListActivity" android:label="Units"/>
         <activity android:name=".activity.UnitEditActivity" android:label="Edit Unit"/>
         <activity android:name=".activity.LocationHierarchyActivity" android:label="Location Hierarchy"/>
-            <activity android:name=".activity.LabelPrintActivity" android:label="Print Label" android:screenOrientation="portrait"/>
+        <activity android:name=".activity.LabelPrintActivity" android:label="Print Label" android:screenOrientation="portrait" android:exported="true"/>
+        <activity android:name=".activity.ScanAuditActivity" android:label="Barcode &amp; QR Audit" android:screenOrientation="portrait" android:exported="true"/>
     </application>
 </manifest>
