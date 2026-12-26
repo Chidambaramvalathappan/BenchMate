@@ -1,4 +1,4 @@
-# BenchMate Development Rules & Agent Instructions
+﻿# BenchMate Development Rules & Agent Instructions
 
 **Authoritative project rules, architecture contracts, development instructions, and safety constraints for BenchMate.**
 
@@ -374,7 +374,7 @@ All development and agent tasks must synchronize across platforms according to t
 - **Asana Files:** https://app.asana.com/1/1200830185862869/project/1220077989069241/files/1220078192985013
 - **GitHub Repository:** https://github.com/Chidambaramvalathappan/BenchMate.git
 - **OneDrive Technical Documentation:** https://1drv.ms/w/c/e35b2247afc5684f/IQATInOA8kAQRqnHxgpzpF2xAUNu-TyX0YR-MQDEHvT81xo?e=0j3AoA
-- **Google Drive Storage:** https://drive.google.com/drive/folders/1T0W9qO_hZ9YF3aC2_ZfLp9nN8m4_kX1_
+- **Google Drive Storage:** https://drive.google.com/drive/folders/12huFoyuoc04BQLUG9rcoqoDuY6Wqb7aU
 
 ### Workflow Rules for Agents:
 1. **Check Asana:** Inspect the dedicated Asana board before beginning work.
@@ -388,3 +388,17 @@ All development and agent tasks must synchronize across platforms according to t
 3. **Update Documentation:** Keep README.md, skill.md, and this AGENTS.md in sync whenever architecture or instructions change.
 4. **Update Notion:** When meaningful milestones, features, or architecture changes occur, record them on the dedicated Notion page.
 5. **Update Asana:** Move tasks across standard sections (Inbox -> Next -> In Progress -> Waiting -> Completed) and link work back to Notion.
+
+## Project Documentation & Recovery Policy
+
+Whenever a significant feature, architecture change, integration, deployment, hardware change or project phase is completed:
+
+1. Update `README.md`.
+2. Update `AGENTS.md` and `SKILL.md` when workflows or development instructions change.
+3. Update relevant Notion documentation.
+4. Update relevant Asana tasks.
+5. Upload important recovery documentation and reports to the project's Google Drive folder.
+6. Keep source code in its original local/Git repository.
+7. Maintain accurate recovery instructions and folder links.
+
+Do not upload every routine code change or temporary log. Back up meaningful milestones and recovery-critical information.

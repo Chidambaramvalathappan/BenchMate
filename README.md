@@ -1,4 +1,4 @@
-# BenchMate
+﻿# BenchMate
 
 BenchMate is an offline-first Android workshop, inventory, sensors, laboratory tools, and diagnostics assistant designed for embedded electronics enthusiasts, makers, and lab technicians.
 
@@ -167,4 +167,30 @@ BenchMate enforces a synchronized three-tier documentation structure:
 - **Asana Files:** https://app.asana.com/1/1200830185862869/project/1220077989069241/files/1220078192985013
 - **GitHub Repository:** https://github.com/Chidambaramvalathappan/BenchMate.git
 - **OneDrive Technical Documentation:** https://1drv.ms/w/c/e35b2247afc5684f/IQATInOA8kAQRqnHxgpzpF2xAUNu-TyX0YR-MQDEHvT81xo?e=0j3AoA
-- **Google Drive Storage:** https://drive.google.com/drive/folders/1T0W9qO_hZ9YF3aC2_ZfLp9nN8m4_kX1_
+- **Google Drive Storage:** https://drive.google.com/drive/folders/12huFoyuoc04BQLUG9rcoqoDuY6Wqb7aU
+
+## Google Drive – Project Recovery Repository
+
+**Google Account:** chidambaramvalathappan@gmail.com
+
+**Project Recovery Folder:** [Google Drive Folder](https://drive.google.com/drive/folders/12huFoyuoc04BQLUG9rcoqoDuY6Wqb7aU)
+
+### Purpose
+Centralized storage for project documentation, recovery instructions, configuration backups, logs and technical reports.
+
+### Backup Policy
+- Keep source code in its original local/Git repository.
+- Upload important project documentation.
+- Upload sanitized configuration backups.
+- Upload relevant build and runtime logs.
+- Upload deployment and recovery instructions.
+- Upload database recovery scripts where applicable.
+- Never upload secrets or credentials.
+
+### Source Code Location
+`F:\Android\WorkSpace\Running\BenchMate`
+
+### Recovery
+Refer to the `Recovery/` and `Documentation/` folders in Google Drive.
+
+**Last Documentation Sync:** 2026-12-26
